@@ -14,7 +14,7 @@ export default function NotFound() {
         <CTAButton href="/contact" variant="secondary">Contact Us</CTAButton>
       </div>
       <p className="mt-10 text-sm text-ink-400">
-        Looking for something specific?{" "}
+        Planning a project?{" "}
         <Link href="/services" className="text-gold-700 hover:text-gold-600">Browse services</Link>{" "}
         or{" "}
         <Link href="/projects" className="text-gold-700 hover:text-gold-600">view our projects</Link>.

@@ -24,6 +24,12 @@ export default function StructuredData() {
           addressRegion: siteConfig.address.addressRegion,
           addressCountry: siteConfig.address.addressCountry,
         },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "07:00",
+          closes: "17:00",
+        },
         areaServed: siteConfig.serviceAreas.map((area) => ({
           "@type": "City",
           name: area,

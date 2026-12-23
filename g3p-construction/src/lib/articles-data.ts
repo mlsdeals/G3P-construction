@@ -1,6 +1,5 @@
 // Published articles. Keep this list to genuinely useful, fully-written
-// pieces — see /docs/CONTENT_PLAN_12MO.md for the full editorial calendar of
-// topics not yet written. Do not add an entry here until the article is real.
+// pieces. Do not add an entry here until the article is real.
 
 export type Article = {
   slug: string;
@@ -16,7 +15,7 @@ export const articles: Article[] = [
     title: "How to Choose a General Contractor in Las Vegas",
     category: "Contractor Education",
     description:
-      "What to actually check before hiring a contractor — licensing, scope detail, communication, and the questions that separate a real operator from a risk.",
+      "Five checks to make before you sign: the license, the written scope, change orders, site supervision, and how to compare bids fairly.",
     publishedAt: "2026-10-01",
   },
 ];

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 
 export const metadata: Metadata = {
-  title: "Investment Property Renovation Las Vegas, NV | Fix & Flip Contractor",
+  title: "Investment Property Renovation in Las Vegas",
   description:
-    "Renovation and construction management for investors and house flippers in Las Vegas — scope-to-budget renovations built around ARV and holding costs.",
+    "Fix-and-flip and rental renovations in Las Vegas, scoped to your budget and exit and scheduled with holding costs in mind. Request an estimate.",
   alternates: { canonical: "/services/investment-property-renovation-las-vegas" },
 };
 

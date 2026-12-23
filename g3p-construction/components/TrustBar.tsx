@@ -1,13 +1,12 @@
 // NOTE: "Licensed & Insured" is intentionally left off this public-facing
 // list until the Nevada contractor license number is confirmed against the
-// NSCB license search (see docs/MISSING_BUSINESS_INFO.md) — claiming
-// licensure before that's verified is a real liability, not just a content
-// placeholder. Add it back once confirmed.
+// NSCB license search. Claiming licensure before that's verified is a real
+// liability. Add it back once confirmed.
 const items = [
   "Las Vegas Based",
   "Residential Construction",
-  "Remodeling & Renovations",
-  "Investor Renovations",
+  "Remodeling & Renovation",
+  "Investment Properties",
 ];
 
 export default function TrustBar() {

@@ -55,9 +55,9 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
             <span className="text-ink-200">{service.name}</span>
           </nav>
           <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">
-            {service.primaryKeyword}
+            Las Vegas Valley
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">{service.name}</h1>
+          <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">{service.name} in Las Vegas</h1>
           <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">{service.intro}</p>
           <div className="mt-9">
             <CTAButton href="/contact" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
@@ -81,7 +81,7 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
           </ul>
         </div>
         <div>
-          <SectionHeading eyebrow="The G3P Approach" title="How we run this job" />
+          <SectionHeading eyebrow="The G3P Approach" title="How we run the work" />
           <ul className="mt-8 space-y-4">
             {service.approach.map((item) => (
               <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-700">
@@ -97,7 +97,7 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
       {relatedProjects.length > 0 && (
         <section className="bg-paper-100 py-20">
           <div className="max-w-container mx-auto px-6 lg:px-10">
-            <SectionHeading eyebrow="Relevant Projects" title={`Recent ${service.shortName.toLowerCase()} work`} />
+            <SectionHeading eyebrow="Our Work" title={`${service.shortName} projects`} />
             <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {relatedProjects.map((p) => (
                 <ProjectCard key={p.slug} project={p} />
@@ -112,7 +112,7 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
         <SectionHeading
           eyebrow="Service Area"
           title={`${service.shortName} across the Las Vegas Valley`}
-          description={`Including ${siteConfig.serviceAreas.slice(0, 6).join(", ")}, and surrounding areas.`}
+          description={`We work in ${siteConfig.serviceAreas.slice(0, 6).join(", ")}, and surrounding communities.`}
         />
       </section>
 
@@ -133,7 +133,7 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
 
       {/* RELATED SERVICES */}
       <section className="max-w-container mx-auto px-6 lg:px-10 py-20">
-        <SectionHeading eyebrow="Related Services" title="You may also need" />
+        <SectionHeading eyebrow="Related Services" title="More ways we can help" />
         <div className="mt-10 grid sm:grid-cols-2 gap-5">
           {related.map((s) => (
             <Link
@@ -154,6 +154,11 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
           <h2 className="font-display text-3xl sm:text-4xl max-w-xl mx-auto">
             Ready to talk through your project?
           </h2>
+          <p className="mt-5 text-ink-200 max-w-md mx-auto">
+            Send us the details or call{" "}
+            <a href={siteConfig.phoneHref} className="text-gold-300 hover:text-gold-400">{siteConfig.phone}</a>.
+            We&rsquo;re available {siteConfig.hours}.
+          </p>
           <div className="mt-8">
             <CTAButton href="/contact" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
               Request a Project Estimate

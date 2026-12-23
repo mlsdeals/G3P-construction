@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 
 export const metadata: Metadata = {
-  title: "Home Remodeling Las Vegas, NV | Kitchens, Baths & Renovations",
+  title: "Home Remodeling in Las Vegas: Kitchens, Baths & More",
   description:
-    "G3P Construction provides home remodeling and renovation services in Las Vegas — kitchens, bathrooms, interior renovations, and whole-home remodels.",
+    "Kitchen, bathroom, interior, and whole-home remodeling in Las Vegas, with scope, budget, and selections settled before demolition. Request an estimate.",
   alternates: { canonical: "/services/home-remodeling-las-vegas" },
 };
 

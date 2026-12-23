@@ -5,9 +5,9 @@ import CTAButton from "@/components/CTAButton";
 import { services } from "@/lib/services-data";
 
 export const metadata: Metadata = {
-  title: "Construction & Remodeling Services in Las Vegas, NV",
+  title: "Construction & Remodeling Services in Las Vegas",
   description:
-    "G3P Construction provides general contracting, home remodeling, and investment-property renovation services throughout the Las Vegas Valley.",
+    "General contracting, home remodeling, and investment property renovation across the Las Vegas Valley. See how G3P works and request a project estimate.",
   alternates: { canonical: "/services" },
 };
 
@@ -18,11 +18,11 @@ export default function ServicesPage() {
         <div className="max-w-container mx-auto px-6 lg:px-10">
           <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">Services</p>
           <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">
-            Construction services for serious Las Vegas projects.
+            Remodel, renovate, or build with one accountable team.
           </h1>
           <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">
-            Every service below is one we actually perform — not a keyword list. Each page walks
-            through scope, our approach, and what to expect.
+            Choose the service closest to your project to see what&rsquo;s included, how we run
+            the work, and answers to common questions.
           </p>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function ServicesPage() {
         <div className="max-w-container mx-auto px-6 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <SectionHeading
             title="Not sure which service fits your project?"
-            description="Tell us what you're working with — we'll scope it and point you in the right direction."
+            description="Tell us about the property and what you want to accomplish. We'll help you find the right starting point."
           />
           <CTAButton href="/contact">Request a Project Estimate</CTAButton>
         </div>

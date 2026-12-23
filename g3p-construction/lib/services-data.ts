@@ -1,6 +1,5 @@
 // Core services G3P actually performs, confirmed 2026-10-01. Keep this list
-// scoped to real services — see /docs/SITE_MAP.md for how to add more later
-// without restructuring the site.
+// scoped to real services.
 
 export type Service = {
   slug: string;
@@ -21,7 +20,7 @@ export const services: Service[] = [
     name: "General Contracting",
     shortName: "General Contracting",
     summary:
-      "Licensed general contracting and full project management for residential construction throughout the Las Vegas Valley.",
+      "One accountable team for scope, schedule, permits, and trades on residential projects across the Las Vegas Valley.",
     primaryKeyword: "general contractor Las Vegas",
     secondaryKeywords: [
       "Las Vegas general contractor",
@@ -29,32 +28,32 @@ export const services: Service[] = [
       "construction company Las Vegas",
     ],
     intro:
-      "Every project — whole-home remodel, structural change, or ground-up build-out — needs one party accountable for scope, schedule, subcontractors, permitting, and quality. That's the job of a general contractor, and it's the foundation of how G3P runs every job.",
+      "Structural changes, whole-home renovations, and build-outs involve a lot of trades and a lot of decisions. G3P takes responsibility for all of it, so you have one team to call and one team that answers for the result.",
     scope: [
       "Project scheduling and subcontractor coordination",
-      "Permitting and inspection management",
-      "Budget tracking and change-order documentation",
-      "On-site quality control at every phase",
-      "Single point of accountability from consult to final walkthrough",
+      "Permit and inspection management",
+      "Budget tracking and written change orders",
+      "Quality checks at every phase of the work",
+      "One point of contact from first call to final walkthrough",
     ],
     approach: [
-      "We scope the job in writing before a single wall comes down.",
-      "You get a schedule, not a guess — and updates when it changes.",
-      "Every trade on site is managed by G3P, not left to coordinate itself.",
-      "Final walkthrough happens against the original scope, line by line.",
+      "The scope is in writing before any wall comes down.",
+      "You get a real schedule, and you hear from us when it changes.",
+      "We manage every trade on site, so you never have to referee.",
+      "The final walkthrough checks the finished work against the original scope, line by line.",
     ],
     faqs: [
       {
-        q: "Does G3P handle permits?",
-        a: "Yes. Permitting and inspections are managed as part of every general contracting project — it's not an add-on.",
+        q: "Does G3P handle permits and inspections?",
+        a: "Yes. When a project requires permits, we manage the applications and inspections as part of the job.",
       },
       {
-        q: "Do you work with real estate investors?",
-        a: "Yes. A significant share of our work is investment-property and resale-focused renovation — see our Investment Property Renovation service.",
+        q: "Can you work while we're living in the home?",
+        a: "Often, yes. We talk it through during the site walk, because living in the home affects how the work is sequenced and scheduled.",
       },
       {
-        q: "Can you work on occupied homes?",
-        a: "In many cases, yes — this is scoped and discussed during the site walk, since it affects sequencing and schedule.",
+        q: "How do I get an estimate?",
+        a: "Send us the basics through the estimate form or call us. We'll discuss the project, arrange a site walk when it's a fit, and put the scope and estimate in writing.",
       },
     ],
   },
@@ -63,7 +62,7 @@ export const services: Service[] = [
     name: "Home Remodeling & Renovation",
     shortName: "Home Remodeling",
     summary:
-      "Whole-home and room-by-room remodeling for Las Vegas homeowners — kitchens, bathrooms, interior renovations, and property improvements.",
+      "Kitchens, bathrooms, interiors, and whole-home remodels, planned around how you live and built to the scope you approved.",
     primaryKeyword: "home remodeling Las Vegas",
     secondaryKeywords: [
       "home renovation Las Vegas",
@@ -71,32 +70,32 @@ export const services: Service[] = [
       "kitchen and bathroom remodeling Las Vegas",
     ],
     intro:
-      "A remodel is only as good as the planning behind it. G3P manages home remodeling projects from design selections through final finish work, so the result matches what was promised — not a watered-down version of it.",
+      "You shouldn't have to leave your neighborhood to love your home. G3P manages your remodel from material selections through finish work, with the scope, budget, and schedule settled before demolition begins.",
     scope: [
       "Kitchen and bathroom remodeling",
-      "Interior renovations — flooring, trim, paint, fixtures",
+      "Flooring, trim, paint, and fixtures",
       "Whole-home remodels and layout changes",
-      "Design-selection support (materials, finishes, fixtures)",
-      "Property-improvement projects ahead of a sale",
+      "Help choosing materials, finishes, and fixtures",
+      "Improvements that prepare a home for sale",
     ],
     approach: [
-      "We start with how you actually use the space, not a generic template.",
-      "Material and finish selections are locked before demolition starts.",
-      "Daily job-site discipline — a clean, organized site is a controlled site.",
-      "You see the budget and the schedule; neither moves without your sign-off.",
+      "We start with how you use the space, then plan the work around it.",
+      "Materials and finishes are selected before demolition starts.",
+      "We keep the job site clean and organized, because it's your home.",
+      "Budget and schedule changes need your approval first.",
     ],
     faqs: [
       {
-        q: "Can I provide my own materials?",
-        a: "Yes, this is discussed and scoped up front — owner-supplied materials are factored into the schedule and warranty terms.",
+        q: "Can I supply my own materials?",
+        a: "Yes. Let us know early so we can account for owner-supplied materials in the scope, schedule, and agreement.",
       },
       {
-        q: "How are change orders handled?",
-        a: "In writing, before the work happens — you approve the cost and schedule impact before it's built.",
+        q: "What happens if the scope changes mid-project?",
+        a: "We put the change in writing, including its effect on cost and schedule. You approve it before the work is done.",
       },
       {
-        q: "Do you provide design-selection help?",
-        a: "Yes, we support material and finish selections as part of the remodeling process.",
+        q: "Will you help me choose finishes?",
+        a: "Yes. We help you work through materials, finishes, and fixtures during planning, so decisions are made before they can hold up construction.",
       },
     ],
   },
@@ -105,7 +104,7 @@ export const services: Service[] = [
     name: "Investment Property Renovation",
     shortName: "Investment Property Renovation",
     summary:
-      "Renovation and construction management for investors, flippers, and property owners preparing homes for resale or rental in the Las Vegas market.",
+      "Renovations for flips and rentals, scoped to your numbers and scheduled with your holding costs in mind.",
     primaryKeyword: "investment property renovation Las Vegas",
     secondaryKeywords: [
       "house flip contractor Las Vegas",
@@ -113,32 +112,32 @@ export const services: Service[] = [
       "rental property renovation Las Vegas",
     ],
     intro:
-      "Investment renovations run on a different clock than owner-occupied remodels — scope, budget, and timeline decisions all have to be weighed against resale or rental return. G3P scopes and manages these projects with that math built in from day one.",
+      "On an investment property, every line of scope has to earn its place and every extra week costs you money. G3P plans the renovation around your exit, whether you're selling or leasing, and then manages the work to that plan.",
     scope: [
-      "Full-gut and cosmetic renovations for resale",
-      "Rental-ready renovations and turn work",
-      "Scope-to-budget planning aligned to ARV and comps",
-      "Fast, disciplined scheduling to minimize holding costs",
-      "Renovation management for out-of-state and hands-off owners",
+      "Full and cosmetic renovations for resale",
+      "Rental-ready renovations and unit turns",
+      "Scope planning around your budget, ARV, and comps",
+      "Scheduling designed to limit holding time",
+      "Renovation management for out-of-state owners",
     ],
     approach: [
-      "We scope to the comps, not to a wish list — every dollar should show up in value.",
-      "Timelines are built around your holding costs, not around our convenience.",
-      "Clear, documented communication for owners who aren't on-site.",
-      "A finished product that inspects clean and shows well, every time.",
+      "We scope to the comps and the exit, so money goes where it adds value.",
+      "The schedule is planned with your holding costs in mind.",
+      "Written updates and photos keep you informed when you can't be on site.",
+      "We finish with a detailed walkthrough, so the property is ready to list or lease.",
     ],
     faqs: [
       {
         q: "Do you work with out-of-state investors?",
-        a: "Yes — clear documentation, photos, and scheduled updates are part of how we run these projects.",
+        a: "Yes. Photos, written documentation, and scheduled updates let you follow the project and make decisions from anywhere.",
       },
       {
         q: "Can you scope a renovation to a target budget?",
-        a: "Yes, this is standard for investment work — we scope to the numbers that make the project work.",
+        a: "Yes. Share your budget and exit plan, and we'll help you prioritize the work that matters most to buyers or renters.",
       },
       {
-        q: "Do you provide before/after documentation?",
-        a: "Yes, photo documentation through each phase is part of our investment-property process.",
+        q: "Will I get photos of the work?",
+        a: "Yes. Photo documentation through each phase is part of how we run investment projects.",
       },
     ],
   },

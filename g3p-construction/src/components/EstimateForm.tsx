@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 
 const PROJECT_TYPES = [
@@ -48,7 +49,7 @@ export default function EstimateForm() {
     } catch (err) {
       console.error("Estimate form submission failed:", err);
       setStatus("error");
-      setErrorMsg("Something went wrong sending your request. Please call or email us directly.");
+      setErrorMsg("Something went wrong sending your request. Please call or email us using the contact details on this page.");
     }
   }
 
@@ -57,7 +58,8 @@ export default function EstimateForm() {
       <div className="border border-gold-500 bg-gold-100/40 p-8">
         <h3 className="font-display text-2xl text-ink-950">Request received.</h3>
         <p className="mt-3 text-sm leading-relaxed text-ink-600">
-          Thanks for telling us about your project. We&rsquo;ll follow up shortly with next steps.
+          Thanks for telling us about your project. We&rsquo;ll review the details and
+          contact you about next steps.
         </p>
       </div>
     );
@@ -86,7 +88,7 @@ export default function EstimateForm() {
           name="description"
           rows={4}
           className="w-full border border-ink-200 bg-paper-50 px-4 py-3 text-sm text-ink-950 focus:border-gold-500 outline-none"
-          placeholder="Tell us what you're working with — scope, condition, goals."
+          placeholder="What would you like done? Tell us about the property, its condition, and your goals."
         />
       </div>
 
@@ -99,6 +101,10 @@ export default function EstimateForm() {
       >
         {status === "submitting" ? "Sending…" : "Request a Project Estimate"}
       </button>
+      <p className="text-xs leading-relaxed text-ink-400">
+        We use your details to respond to your request. See our{" "}
+        <Link href="/privacy" className="underline hover:text-gold-700">Privacy Policy</Link>.
+      </p>
     </form>
   );
 }

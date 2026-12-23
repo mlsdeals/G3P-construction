@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import CTAButton from "@/components/CTAButton";
 import SectionHeading from "@/components/SectionHeading";
+import TrackedLink from "@/components/TrackedLink";
+import { siteConfig, teamContacts } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "About G3P Construction | Las Vegas, NV",
+  title: "About Our Las Vegas Construction Team",
   description:
-    "G3P Construction is a Las Vegas construction and renovation company built around quality, integrity, and results.",
+    "Meet G3P Construction, a Las Vegas construction and renovation company built on quality, integrity, and results for homeowners and investors.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,12 +18,11 @@ export default function AboutPage() {
         <div className="max-w-container mx-auto px-6 lg:px-10">
           <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">About G3P</p>
           <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">
-            Anyone can promise a finished project.
+            How a project gets built matters.
           </h1>
           <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">
-            G3P focuses on everything required to get there correctly — the planning,
-            communication, workmanship, scheduling, accountability, and details that
-            separate average construction from exceptional construction.
+            G3P Construction helps Las Vegas homeowners and real estate investors renovate
+            with a clear plan, honest communication, and one team accountable for the work.
           </p>
         </div>
       </section>
@@ -30,36 +31,55 @@ export default function AboutPage() {
         <div>
           <SectionHeading eyebrow="Quality" title="The standard" />
           <p className="mt-5 text-sm leading-relaxed text-ink-600">
-            Quality isn&rsquo;t a finish selection — it&rsquo;s a method. Materials, sequencing,
-            and craftsmanship chosen to hold up under real use, not just a first look.
+            Good finishes start with what&rsquo;s behind them. We choose materials and methods
+            for real, everyday use, and we check the work as it&rsquo;s being built.
           </p>
         </div>
         <div>
           <SectionHeading eyebrow="Integrity" title="How we operate" />
           <p className="mt-5 text-sm leading-relaxed text-ink-600">
-            Clear scope. Honest estimates. Change orders approved before they&rsquo;re built.
-            Construction demands accountability — we treat every schedule, scope, and
-            finish like our name is attached to it, because it is.
+            You get a written scope, an honest estimate, and a chance to approve any change
+            before it&rsquo;s built. When something comes up, you hear it from us.
           </p>
         </div>
         <div>
-          <SectionHeading eyebrow="Results" title="What remains" />
+          <SectionHeading eyebrow="Results" title="What you get" />
           <p className="mt-5 text-sm leading-relaxed text-ink-600">
-            A finished property that performs — whether that means a home you&rsquo;re
-            proud to live in, or an investment that delivers the return it was scoped for.
+            Your goal defines the job. That could be a home you&rsquo;re proud to live in or an
+            investment property that&rsquo;s ready to sell or lease.
           </p>
         </div>
       </section>
 
       <section className="bg-paper-100 py-20">
         <div className="max-w-container mx-auto px-6 lg:px-10 max-w-2xl">
-          <SectionHeading eyebrow="Our Team" title="Leadership & Crew" />
+          <SectionHeading eyebrow="Our Team" title="Talk directly with our team." />
           <p className="mt-6 text-ink-600 leading-relaxed">
-            [Leadership bios and team photos to be added — see
-            /docs/MISSING_BUSINESS_INFO.md for what&rsquo;s needed.] G3P Construction is
-            built on an experienced crew with real field experience across the Las Vegas
-            Valley.
+            Have a question about a remodel, a rental, or your next flip? Email Ashton,
+            Josh, or Daniel, or call{" "}
+            <TrackedLink
+              href={siteConfig.phoneHref}
+              event="phone_click"
+              className="text-gold-700 hover:text-gold-600"
+            >
+              {siteConfig.phone}
+            </TrackedLink>
+            . We&rsquo;re available {siteConfig.hours}.
           </p>
+          <ul className="mt-8 space-y-4">
+            {teamContacts.map((contact) => (
+              <li key={contact.email}>
+                <h3 className="font-display text-lg text-ink-950">{contact.name}</h3>
+                <TrackedLink
+                  href={`mailto:${contact.email}`}
+                  event="email_click"
+                  className="break-words text-sm text-gold-700 hover:text-gold-600"
+                >
+                  {contact.email}
+                </TrackedLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

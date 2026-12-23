@@ -5,13 +5,13 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={`/projects/${project.slug}`} className="group block">
       <div className="relative aspect-[4/3] overflow-hidden bg-ink-900">
-        <PlaceholderArt />
+        <ProjectArt />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
         <span className="absolute top-4 left-4 text-[11px] tracking-[0.18em] uppercase text-gold-300 border border-gold-400/50 px-2.5 py-1">
           {project.projectType}
         </span>
         <span className="absolute bottom-4 left-4 text-[11px] tracking-[0.1em] uppercase text-paper-50/80">
-          Photos coming soon
+          View Project
         </span>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
@@ -37,9 +37,11 @@ export default function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function PlaceholderArt() {
+// Decorative line art in the brand style.
+export function ProjectArt() {
   return (
     <svg
+      aria-hidden="true"
       viewBox="0 0 400 300"
       preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"

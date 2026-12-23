@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTAButton from "@/components/CTAButton";
+import { ProjectArt } from "@/components/ProjectCard";
 import SectionHeading from "@/components/SectionHeading";
 import { getProjectBySlug, projects } from "@/lib/projects-data";
 import { getServiceBySlug } from "@/lib/services-data";
@@ -15,8 +16,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const project = getProjectBySlug(params.slug);
   if (!project) return {};
   return {
-    title: `${project.projectType} — ${project.city} | Project Case Study`,
-    description: `${project.projectType} project at ${project.address}, ${project.city}, completed by G3P Construction.`,
+    title: `${project.address}: ${project.projectType}`,
+    description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
   };
 }
@@ -60,21 +61,31 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       </section>
 
       <section className="max-w-container mx-auto px-6 lg:px-10 py-20">
-        <div className="aspect-[16/7] bg-ink-900 flex items-center justify-center border border-ink-100">
-          <p className="text-ink-400 text-sm tracking-[0.1em] uppercase">
-            Before / During / After photography — coming soon
-          </p>
+        <div className="aspect-[16/7] bg-ink-900 overflow-hidden border border-ink-100">
+          <ProjectArt />
         </div>
 
         <div className="mt-14 grid lg:grid-cols-3 gap-14">
           <div className="lg:col-span-2">
-            <SectionHeading eyebrow="Project Overview" title="Scope & Details" />
+            <SectionHeading eyebrow="Project Overview" title="A clear plan, carried through." />
             <p className="mt-6 text-ink-600 leading-relaxed">{project.summary}</p>
-            <p className="mt-4 text-sm text-ink-400">
-              This case study is a placeholder — existing condition, client objective,
-              construction challenges, solutions, and materials will be added once the
-              project write-up is finalized.
-            </p>
+            <p className="mt-4 text-ink-600 leading-relaxed">{project.detail}</p>
+
+            {service && (
+              <>
+                <h3 className="mt-10 font-display text-xl text-ink-950">
+                  How we approach {service.shortName.toLowerCase()}
+                </h3>
+                <ul className="mt-5 space-y-4">
+                  {service.approach.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-700">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-600" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
           <div>
             <div className="border border-ink-100 p-7">
@@ -104,11 +115,21 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
               <div className="mt-8">
                 <CTAButton href="/contact" className="w-full">
-                  Start Your Project
+                  Request an Estimate
                 </CTAButton>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-paper-100 py-20">
+        <div className="max-w-container mx-auto px-6 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <SectionHeading
+            title="Planning something similar?"
+            description="Tell us about your property and your goals. We'll talk through scope, budget, and next steps."
+          />
+          <CTAButton href="/contact">Request a Project Estimate</CTAButton>
         </div>
       </section>
     </>

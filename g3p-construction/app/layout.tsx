@@ -15,7 +15,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    default: `${siteConfig.name} | Las Vegas Construction & Renovation`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

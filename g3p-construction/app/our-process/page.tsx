@@ -4,9 +4,9 @@ import SectionHeading from "@/components/SectionHeading";
 import ProcessSteps from "@/components/ProcessSteps";
 
 export const metadata: Metadata = {
-  title: "Our Process | G3P Construction",
+  title: "Our Construction Process",
   description:
-    "How G3P Construction manages a project from discovery through completion — discovery, site walk, scope & estimate, pre-construction, build, quality control, final walkthrough, and completion.",
+    "See how G3P Construction runs a Las Vegas project in eight steps, from the first conversation and site walk to the final walkthrough and close-out.",
   alternates: { canonical: "/our-process" },
 };
 
@@ -16,12 +16,12 @@ export default function ProcessPage() {
       <section className="bg-ink-950 text-paper-50 py-20">
         <div className="max-w-container mx-auto px-6 lg:px-10">
           <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">
-            How We Work
+            Our Process
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">Our Process</h1>
+          <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">Know what happens next.</h1>
           <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">
-            Transparency creates trust. Here&rsquo;s exactly what happens at every stage of
-            a G3P project.
+            A good project shouldn&rsquo;t keep you guessing. These are the eight steps we
+            follow, from our first conversation to project close-out.
           </p>
         </div>
       </section>
@@ -32,7 +32,7 @@ export default function ProcessPage() {
 
       <section className="bg-paper-100 py-20 text-center">
         <div className="max-w-container mx-auto px-6 lg:px-10">
-          <SectionHeading align="center" title="Ready to start at step one?" />
+          <SectionHeading align="center" title="Step one is a conversation." />
           <div className="mt-8">
             <CTAButton href="/contact">Request a Project Estimate</CTAButton>
           </div>

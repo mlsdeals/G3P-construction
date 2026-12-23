@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import CTAButton from "@/components/CTAButton";
 import SectionHeading from "@/components/SectionHeading";
 import { articles } from "@/lib/articles-data";
 
 export const metadata: Metadata = {
-  title: "Construction Resources | G3P Construction",
+  title: "Las Vegas Remodeling & Construction Resources",
   description:
-    "Las Vegas construction and renovation resources from G3P Construction — practical guidance for homeowners and investors planning a project.",
+    "Practical guidance from G3P Construction for Las Vegas homeowners and investors planning a remodel or renovation.",
   alternates: { canonical: "/resources" },
 };
-
-const upcomingTopics = [
-  "How Much Does a Home Remodel Cost in Las Vegas?",
-  "Do You Need a Permit to Remodel a Home in Las Vegas?",
-  "General Contractor vs. Handyman: Which Do You Need?",
-  "What to Know Before Renovating a Home in Summerlin",
-  "How to Compare Contractor Bids",
-  "Renovating an Investment Property for Resale vs. Rental",
-];
 
 export default function ResourcesPage() {
   return (
@@ -26,16 +18,17 @@ export default function ResourcesPage() {
         <div className="max-w-container mx-auto px-6 lg:px-10">
           <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">Resources</p>
           <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">
-            Straightforward guidance, not filler.
+            Plan your project with confidence.
           </h1>
           <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">
-            Practical answers for homeowners and investors planning a Las Vegas renovation.
+            Practical advice to help Las Vegas homeowners and investors ask better questions and
+            make better decisions before work begins.
           </p>
         </div>
       </section>
 
       <section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
-        <SectionHeading eyebrow="Latest" title="Articles" />
+        <SectionHeading eyebrow="Articles" title="Start here" />
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {articles.map((article) => (
             <Link
@@ -56,19 +49,12 @@ export default function ResourcesPage() {
       </section>
 
       <section className="bg-paper-100 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10">
-          <SectionHeading eyebrow="Coming Soon" title="In the editorial pipeline" />
-          <ul className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-3">
-            {upcomingTopics.map((topic) => (
-              <li key={topic} className="text-sm text-ink-600 flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-600" />
-                {topic}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-xs text-ink-400">
-            Full 12-month content plan: /docs/CONTENT_PLAN_12MO.md
-          </p>
+        <div className="max-w-container mx-auto px-6 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <SectionHeading
+            title="Have a question about your project?"
+            description="Permits, budgets, bids, or where to begin: tell us what you're planning and we'll talk it through."
+          />
+          <CTAButton href="/contact">Request a Project Estimate</CTAButton>
         </div>
       </section>
     </>

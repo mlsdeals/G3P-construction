@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 
 export const metadata: Metadata = {
-  title: "General Contractor Las Vegas, NV",
+  title: "General Contracting in Las Vegas",
   description:
-    "Licensed general contracting and full project management for residential construction in Las Vegas — scheduling, permitting, subcontractor coordination, and quality control.",
+    "General contracting for Las Vegas homes: scheduling, permits, subcontractor coordination, and quality control managed by one accountable team.",
   alternates: { canonical: "/services/general-contracting-las-vegas" },
 };
 

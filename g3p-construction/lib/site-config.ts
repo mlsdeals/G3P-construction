@@ -1,34 +1,36 @@
 // Central place for business information used across the site (header, footer,
-// contact page, structured data, metadata). Replace every [PLACEHOLDER] with
-// G3P's real, verified information before launch — see
-// /docs/MISSING_BUSINESS_INFO.md for the full checklist.
+// contact page, structured data, metadata, legal pages).
 
 export const siteConfig = {
   name: "G3P Construction",
   tagline: "Quality. Integrity. Results.",
   description:
-    "G3P Construction is a Las Vegas construction and renovation company focused on high-quality residential construction, remodeling, and investment-property renovation.",
+    "G3P Construction is a Las Vegas construction and renovation company serving homeowners and real estate investors with general contracting, home remodeling, and investment property renovation.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.g3pconstruction.com",
 
-  // --- PLACEHOLDER business info — confirm before launch ---
-  phone: "[PHONE]",
-  phoneHref: "tel:[PHONE_DIGITS]",
-  email: "[EMAIL]",
-  // Nevada licensing is a legal requirement to display accurately — do not
-  // publish until confirmed.
-  license: "[NV CONTRACTOR LICENSE #]",
+  phone: "(702) 339-2150",
+  phoneHref: "tel:+17023392150",
+  // Primary contact address: footer, legal pages, structured data.
+  email: "ashton@g3pconstruction.com",
+  emails: {
+    ashton: "ashton@g3pconstruction.com",
+    josh: "josh@g3pconstruction.com",
+    daniel: "daniel@g3pconstruction.com",
+  },
+
+  // Replace with the verified license number (number only). The footer hides
+  // the license text for as long as this value is empty or starts with "TODO".
+  license: "TODO: Add NV Contractor License #",
+
   address: {
-    // Only publish a physical address if G3P maintains a public office.
-    // If G3P operates as a service-area business with no public storefront,
-    // remove the street line and keep city/state/service-area only.
-    streetAddress: "[STREET ADDRESS — or remove if service-area only]",
+    // Service-area business: no public street address or ZIP is published.
+    streetAddress: "",
     addressLocality: "Las Vegas",
     addressRegion: "NV",
-    postalCode: "[ZIP]",
+    postalCode: "",
     addressCountry: "US",
   },
-  hours: "[BUSINESS HOURS — e.g. Mon–Fri 8:00 AM–5:00 PM]",
-  // ---------------------------------------------------------
+  hours: "Monday–Saturday, 7:00 AM – 5:00 PM",
 
   serviceAreas: [
     "Las Vegas",
@@ -50,5 +52,17 @@ export const siteConfig = {
     linkedin: "",
   },
 };
+
+export const teamContacts = [
+  { name: "Ashton", email: siteConfig.emails.ashton },
+  { name: "Josh", email: siteConfig.emails.josh },
+  { name: "Daniel", email: siteConfig.emails.daniel },
+];
+
+/** The license number if a real one has been set, otherwise null. */
+export function getPublicLicense(): string | null {
+  const license = siteConfig.license.trim();
+  return license && !license.startsWith("TODO") ? license : null;
+}
 
 export type SiteConfig = typeof siteConfig;

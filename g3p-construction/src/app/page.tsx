@@ -3,7 +3,6 @@ import CTAButton from "@/components/CTAButton";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
 import ProjectCard from "@/components/ProjectCard";
-import ProcessSteps from "@/components/ProcessSteps";
 import TrustBar from "@/components/TrustBar";
 import { services } from "@/lib/services-data";
 import { projects } from "@/lib/projects-data";
@@ -27,8 +26,8 @@ export default function HomePage() {
             <span className="italic text-gold-300">Results.</span>
           </h1>
           <p className="mt-8 max-w-xl text-base sm:text-lg leading-relaxed text-ink-200">
-            Residential construction, renovations, remodeling, and property improvements
-            throughout the Las Vegas Valley — built around one standard: do it right.
+            Remodeling, renovation, and general contracting for Las Vegas homeowners and
+            real estate investors. Clear scope, steady communication, and work done right.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <CTAButton href="/contact" variant="primary" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
@@ -48,8 +47,8 @@ export default function HomePage() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
           <SectionHeading
             eyebrow="What We Do"
-            title="Construction managed the way it should be."
-            description="From general contracting to full renovations, every G3P project runs on one standard of accountability — for homeowners, investors, and realtors alike."
+            title="One team, accountable for the whole job."
+            description="Whether you're remodeling the home you love or preparing a property to sell or lease, G3P manages the work from first site walk to final walkthrough."
           />
           <Link
             href="/services"
@@ -77,15 +76,15 @@ export default function HomePage() {
             {[
               {
                 title: "Quality",
-                body: "Work that holds up to inspection — not just a walkthrough. Materials, methods, and finish work chosen to last, not just to show.",
+                body: "Materials, methods, and finish work chosen to last. We check the work at every phase, while problems are still easy to fix.",
               },
               {
                 title: "Integrity",
-                body: "A scope in writing, a schedule you can hold us to, and change orders approved before they're built — not after.",
+                body: "A written scope, a schedule you can hold us to, and no change orders built without your approval.",
               },
               {
                 title: "Results",
-                body: "A finished product measured against the original goal: higher value, a better home, a property that performs.",
+                body: "A finished project measured against the goal you started with: a home that works better or a property ready for market.",
               },
             ].map((item) => (
               <div key={item.title} className="bg-ink-900 p-10">
@@ -97,40 +96,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
-        <SectionHeading
-          eyebrow="How We Work"
-          title="Our Process"
-          description="Transparency creates trust. Here's exactly what to expect from consult to completion."
-        />
-        <div className="mt-14">
-          <ProcessSteps />
-        </div>
-        <div className="mt-10">
-          <Link
-            href="/our-process"
-            className="text-xs font-medium tracking-[0.14em] uppercase text-ink-950 hover:text-gold-700"
-          >
-            See the Full Process →
-          </Link>
-        </div>
-      </section>
-
       {/* FEATURED PROJECTS */}
       <section className="bg-paper-100 py-16 sm:py-20 lg:py-24">
         <div className="max-w-container mx-auto px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
             <SectionHeading
               eyebrow="Our Work"
-              title="Recent Las Vegas Valley projects."
-              description="Full before/after documentation and project write-ups are being added as each case study is finalized."
+              title="Projects across Las Vegas."
+              description="Home remodels, investment property renovations, and general contracting, all held to the same standard."
             />
             <Link
               href="/projects"
               className="text-xs font-medium tracking-[0.14em] uppercase text-ink-950 hover:text-gold-700 whitespace-nowrap"
             >
-              View Full Portfolio →
+              View All Projects →
             </Link>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -143,13 +122,13 @@ export default function HomePage() {
 
       {/* WHO WE WORK WITH */}
       <section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
-        <SectionHeading eyebrow="Who We Work With" title="Built for serious projects — and serious partners." />
+        <SectionHeading eyebrow="Who We Work With" title="Your goals set the plan." />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { title: "Homeowners", body: "Renovations and remodels for the home you're staying in." },
-            { title: "Investors", body: "Scope-to-budget renovations for flips and rental turns." },
-            { title: "Realtors", body: "A construction partner you can refer with confidence." },
-            { title: "Property Owners", body: "Improvements and upgrades ahead of sale or lease-up." },
+            { title: "Homeowners", body: "Remodels planned around your household, your budget, and how you want to live." },
+            { title: "Investors", body: "Flips and rental renovations scoped to your numbers and your exit." },
+            { title: "Realtors", body: "A responsive construction partner for your listings and your clients." },
+            { title: "Property Owners", body: "Repairs and upgrades that get a property ready to sell or lease." },
           ].map((item) => (
             <div key={item.title} className="border border-ink-100 p-7">
               <h3 className="font-display text-lg text-ink-950">{item.title}</h3>
@@ -166,7 +145,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Service Area"
               title="Working across the Las Vegas Valley."
-              description="G3P Construction is based in Las Vegas and takes on residential construction and renovation projects throughout the valley."
+              description="We're based in Las Vegas and work on homes and investment properties throughout the valley. Not sure if you're in our area? Just ask."
             />
           </div>
           <div className="flex flex-wrap gap-3">
@@ -190,7 +169,7 @@ export default function HomePage() {
             Let&rsquo;s build something <span className="italic text-gold-300">better.</span>
           </h2>
           <p className="mt-5 text-ink-200 max-w-md mx-auto">
-            Tell us about your project — we&rsquo;ll follow up with next steps.
+            Tell us what you have in mind and we&rsquo;ll talk through scope, budget, and next steps.
           </p>
           <div className="mt-10">
             <CTAButton href="/contact" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">

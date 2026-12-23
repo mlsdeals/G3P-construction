@@ -1,8 +1,12 @@
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { getPublicLicense, siteConfig } from "@/lib/site-config";
 import { services } from "@/lib/services-data";
 
 export default function Footer() {
+  // Null until a real number replaces the TODO value in site-config.ts.
+  const license = getPublicLicense();
+  const [emailUser, emailDomain] = siteConfig.email.split("@");
+
   return (
     <footer className="bg-ink-950 text-ink-200">
       <div className="max-w-container mx-auto px-6 lg:px-10 py-16">
@@ -41,19 +45,18 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/projects" className="hover:text-gold-400 transition-colors">Projects</Link></li>
               <li><Link href="/about" className="hover:text-gold-400 transition-colors">About</Link></li>
-              <li><Link href="/our-process" className="hover:text-gold-400 transition-colors">Our Process</Link></li>
-              <li><Link href="/resources" className="hover:text-gold-400 transition-colors">Resources</Link></li>
               <li><Link href="/contact" className="hover:text-gold-400 transition-colors">Contact</Link></li>
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 md:col-span-1 min-w-0">
             <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400 mb-4">
               Contact
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li><a href={siteConfig.phoneHref} className="hover:text-gold-400 transition-colors">{siteConfig.phone}</a></li>
-              <li><a href={`mailto:${siteConfig.email}`} className="hover:text-gold-400 transition-colors">{siteConfig.email}</a></li>
+              <li><a href={`mailto:${siteConfig.email}`} className="break-words hover:text-gold-400 transition-colors">{emailUser}@<wbr />{emailDomain}</a></li>
+              <li className="text-ink-400">{siteConfig.hours}</li>
               <li className="text-ink-400">{siteConfig.address.addressLocality}, {siteConfig.address.addressRegion}</li>
             </ul>
           </div>
@@ -65,7 +68,7 @@ export default function Footer() {
             {siteConfig.serviceAreas.join(", ")}.
           </p>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-600">
-            <p>© {new Date().getFullYear()} G3P Construction. All rights reserved. License {siteConfig.license}.</p>
+            <p>© {new Date().getFullYear()} G3P Construction. All rights reserved.{license && ` NV License #${license}.`}</p>
             <div className="flex gap-5">
               <Link href="/privacy" className="hover:text-gold-400 transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-gold-400 transition-colors">Terms</Link>

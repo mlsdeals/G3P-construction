@@ -5,9 +5,9 @@ import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/lib/projects-data";
 
 export const metadata: Metadata = {
-  title: "Our Projects | Las Vegas Construction & Renovation Portfolio",
+  title: "Las Vegas Remodeling & Renovation Projects",
   description:
-    "A portfolio of G3P Construction's Las Vegas Valley renovation and construction projects.",
+    "Explore G3P Construction projects across Las Vegas, including home remodeling, investment property renovation, and general contracting.",
   alternates: { canonical: "/projects" },
 };
 
@@ -18,11 +18,12 @@ export default function ProjectsPage() {
         <div className="max-w-container mx-auto px-6 lg:px-10">
           <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">Our Work</p>
           <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">
-            Real projects across the Las Vegas Valley.
+            Real addresses. Real Las Vegas projects.
           </h1>
           <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">
-            Full case studies — scope, before/during/after photography, and project
-            details — are being published as each one is finalized.
+            From homes being remodeled for the people who live there to investment
+            properties headed for market, each project gets a clear plan and a team that
+            stands behind the work.
           </p>
         </div>
       </section>
@@ -38,8 +39,8 @@ export default function ProjectsPage() {
       <section className="bg-paper-100 py-20">
         <div className="max-w-container mx-auto px-6 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <SectionHeading
-            title="Have a project in mind?"
-            description="Tell us about it and we'll follow up with next steps."
+            title="Your property could be next."
+            description="Tell us where it is and what you'd like to accomplish. We'll talk through scope and next steps."
           />
           <CTAButton href="/contact">Request a Project Estimate</CTAButton>
         </div>

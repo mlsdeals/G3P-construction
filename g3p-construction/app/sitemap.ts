@@ -5,6 +5,8 @@ import { projects } from "@/lib/projects-data";
 import { articles } from "@/lib/articles-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // /our-process and /resources are hidden from navigation but still public,
+  // so they stay listed here.
   const staticRoutes = [
     "",
     "/services",

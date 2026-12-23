@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import EstimateForm from "@/components/EstimateForm";
 import SectionHeading from "@/components/SectionHeading";
 import TrackedLink from "@/components/TrackedLink";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, teamContacts } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Contact & Request a Project Estimate | G3P Construction",
+  title: "Contact Us & Request a Project Estimate",
   description:
-    "Request a project estimate from G3P Construction — Las Vegas general contracting, remodeling, and investment-property renovation.",
+    "Request an estimate for your Las Vegas remodel, renovation, or investment property. Call (702) 339-2150, Monday–Saturday, 7:00 AM – 5:00 PM.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,7 +19,8 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="Get In Touch"
             title="Tell us about your project."
-            description="Fill out the form and we'll follow up with next steps — or reach us directly below."
+            description="Share a few details and we'll contact you to talk through scope, budget, and next steps. Prefer to talk now? Call or email us directly."
+            as="h1"
           />
 
           <div className="mt-10 space-y-6">
@@ -35,13 +36,20 @@ export default function ContactPage() {
             </div>
             <div>
               <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">Email</h3>
-              <TrackedLink
-                href={`mailto:${siteConfig.email}`}
-                event="email_click"
-                className="mt-1 block text-lg text-ink-950 hover:text-gold-700"
-              >
-                {siteConfig.email}
-              </TrackedLink>
+              <ul className="mt-2 space-y-3">
+                {teamContacts.map((contact) => (
+                  <li key={contact.email}>
+                    <p className="text-sm text-ink-600">{contact.name}</p>
+                    <TrackedLink
+                      href={`mailto:${contact.email}`}
+                      event="email_click"
+                      className="block break-words text-lg text-ink-950 hover:text-gold-700"
+                    >
+                      {contact.email}
+                    </TrackedLink>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
               <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">Hours</h3>
