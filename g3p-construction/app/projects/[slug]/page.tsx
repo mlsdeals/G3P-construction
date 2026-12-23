@@ -5,7 +5,7 @@ import Arrow from "@/components/Arrow";
 import CTAButton from "@/components/CTAButton";
 import CTABand from "@/components/CTABand";
 import PageHero from "@/components/PageHero";
-import ProjectArt from "@/components/ProjectArt";
+import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import { getProjectBySlug, projectNumber, projects } from "@/lib/projects-data";
 import { getServiceBySlug } from "@/lib/services-data";
@@ -62,11 +62,38 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       <section className="shell py-10 sm:py-16">
         <figure className="panel panel-gold overflow-hidden p-2 sm:p-3">
-          <div className="aspect-square overflow-hidden rounded-[13px] sm:aspect-[16/9] lg:aspect-[21/10]">
-            <ProjectArt slug={project.slug} />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[13px] sm:aspect-[16/9] lg:aspect-[21/10]">
+            <Image
+              src={project.heroImage}
+              alt={`${project.address}, ${project.city}`}
+              fill
+              priority
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="object-cover"
+            />
           </div>
-          <figcaption className="label px-3 py-3">Illustration, not a photograph</figcaption>
         </figure>
+
+        {project.galleryImages.length > 0 && (
+          <ul aria-label={`${project.address} photo gallery`} className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
+            {project.galleryImages.map((src, i) => (
+              <li
+                key={src}
+                className={`panel panel-gold overflow-hidden p-1.5 sm:p-2 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
+              >
+                <div className="relative aspect-[3/2] overflow-hidden rounded-[11px]">
+                  <Image
+                    src={src}
+                    alt={`${project.address} finished photo ${i + 1}`}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[1.7fr_1fr] lg:gap-20">
           <div>

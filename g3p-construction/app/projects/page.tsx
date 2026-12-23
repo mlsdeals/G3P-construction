@@ -21,7 +21,6 @@ export default function ProjectsPage() {
       />
       <section className="shell py-12 sm:py-20">
         <ProjectGallery projects={projects} />
-        <p className="label mt-6">Images are illustrations, not photographs of the homes.</p>
       </section>
       <CTABand
         title="Your property could be next."

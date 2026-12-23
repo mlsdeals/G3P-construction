@@ -21,6 +21,32 @@ if (!process.env.DATABASE_URL) {
       throw new Error(`prisma db push exited with ${result.status ?? result.signal}`);
     }
     console.log("[db-sync] Database schema is up to date");
+
+    // One-time seed: if no warranty properties exist yet, create 3338 Mission
+    // Creek as Pending Buyer Activation so the first-login flow can be tested.
+    // Never blocks startup.
+    let prisma;
+    try {
+      const { PrismaClient } = await import("@prisma/client");
+      prisma = new PrismaClient();
+      if ((await prisma.warrantyProperty.count()) === 0) {
+        await prisma.warrantyProperty.create({
+          data: {
+            loginCode: "GalindoGroup3338",
+            address: "3338 Mission Creek Court, Las Vegas, NV 89135",
+            buyerName: "Nickan John Mashhood",
+            closeOfEscrow: new Date("2026-12-21T00:00:00.000Z"),
+            creditCap: 10000,
+            passwordHash: null,
+          },
+        });
+        console.log("[db-sync] Seeded GalindoGroup3338 (pending buyer activation)");
+      }
+    } catch (err) {
+      console.error("[db-sync] Warranty seed check skipped:", err);
+    } finally {
+      if (prisma) await prisma.$disconnect().catch(() => {});
+    }
   } catch (err) {
     console.error("[db-sync] prisma db push failed — starting the site anyway:", err);
   }

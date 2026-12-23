@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Project, projectNumber } from "@/lib/projects-data";
 import Arrow from "./Arrow";
-import ProjectArt from "./ProjectArt";
+import Image from "next/image";
 
 const INTERVAL_MS = 4500;
 
@@ -52,10 +52,15 @@ export default function ProjectDossier({ projects }: { projects: Project[] }) {
       <Link href={`/projects/${project.slug}`} className="group mt-1 block overflow-hidden rounded-xl border border-chrome/[0.14]">
         <div key={project.slug} className="fade">
           <div className="relative aspect-[16/11] sm:aspect-[16/10]">
-            <ProjectArt slug={project.slug} />
-            <span className="absolute right-3 top-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-              Illustration
-            </span>
+            <Image
+              src={project.heroImage}
+              alt={`${project.address}, ${project.city}`}
+              fill
+              priority={active === 0}
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="object-cover"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent" />
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-chrome/[0.14] bg-obsidian/60 p-4 sm:p-5">
             <div className="min-w-0">

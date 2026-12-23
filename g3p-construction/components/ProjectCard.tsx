@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Project, projectNumber } from "@/lib/projects-data";
 import Arrow from "./Arrow";
-import ProjectArt from "./ProjectArt";
+import Image from "next/image";
 
 export default function ProjectCard({ project, className = "" }: { project: Project; className?: string }) {
   return (
@@ -10,7 +10,13 @@ export default function ProjectCard({ project, className = "" }: { project: Proj
       className={`panel group block overflow-hidden transition-[transform,border-color,box-shadow] duration-500 ease-out active:scale-[0.985] active:border-gold/60 md:hover:-translate-y-1.5 md:hover:border-gold/60 md:hover:shadow-[0_30px_70px_-30px_rgba(200,165,106,0.45)] ${className}`}
     >
       <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out md:group-hover:scale-[1.04]">
-        <ProjectArt slug={project.slug} />
+        <Image
+          src={project.heroImage}
+          alt={`${project.address}, ${project.city}`}
+          fill
+          sizes="(min-width: 1024px) 50vw, (min-width: 768px) 60vw, 100vw"
+          className="object-cover"
+        />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-transparent" />
 

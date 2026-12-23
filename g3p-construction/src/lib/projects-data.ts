@@ -14,11 +14,17 @@ export type Project = {
   /** Second paragraph on the project page. */
   detail: string;
   scopeConfirmed: boolean;
+  /** Real finished listing photo used on cards, the homepage dossier, and the project page. */
+  heroImage: string;
+  /** Real finished photos for the project page gallery, in order: kitchen, primary bath, backyard/pool, extras. */
+  galleryImages: string[];
 };
 
 export const projects: Project[] = [
   {
     slug: "morning-grove",
+    heroImage: "/images/projects/morning-grove/hero.webp",
+    galleryImages: ["/images/projects/morning-grove/01.webp", "/images/projects/morning-grove/02.webp", "/images/projects/morning-grove/03.webp", "/images/projects/morning-grove/04.webp", "/images/projects/morning-grove/05.webp"],
     address: "11527 Morning Grove",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -31,6 +37,8 @@ export const projects: Project[] = [
   },
   {
     slug: "alcova-ridge",
+    heroImage: "/images/projects/alcova-ridge/hero.webp",
+    galleryImages: ["/images/projects/alcova-ridge/01.webp", "/images/projects/alcova-ridge/02.webp", "/images/projects/alcova-ridge/03.webp", "/images/projects/alcova-ridge/04.webp", "/images/projects/alcova-ridge/05.webp"],
     address: "1995 Alcova Ridge Dr",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -43,6 +51,8 @@ export const projects: Project[] = [
   },
   {
     slug: "satin-mist",
+    heroImage: "/images/projects/satin-mist/hero.webp",
+    galleryImages: ["/images/projects/satin-mist/01.webp", "/images/projects/satin-mist/02.webp", "/images/projects/satin-mist/03.webp", "/images/projects/satin-mist/04.webp", "/images/projects/satin-mist/05.webp"],
     address: "213 Satin Mist",
     city: "Las Vegas, NV",
     projectType: "Home Remodeling",
@@ -55,6 +65,8 @@ export const projects: Project[] = [
   },
   {
     slug: "sienna-vista",
+    heroImage: "/images/projects/sienna-vista/hero.webp",
+    galleryImages: ["/images/projects/sienna-vista/01.webp", "/images/projects/sienna-vista/02.webp", "/images/projects/sienna-vista/03.webp", "/images/projects/sienna-vista/04.webp", "/images/projects/sienna-vista/05.webp"],
     address: "9336 Sienna Vista",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -67,6 +79,8 @@ export const projects: Project[] = [
   },
   {
     slug: "hanging-rock",
+    heroImage: "/images/projects/hanging-rock/hero.webp",
+    galleryImages: ["/images/projects/hanging-rock/01.webp", "/images/projects/hanging-rock/02.webp", "/images/projects/hanging-rock/03.webp", "/images/projects/hanging-rock/04.webp", "/images/projects/hanging-rock/05.webp"],
     address: "2621 Hanging Rock Dr",
     city: "Las Vegas, NV",
     projectType: "Home Remodeling",
@@ -79,6 +93,8 @@ export const projects: Project[] = [
   },
   {
     slug: "camden-hills",
+    heroImage: "/images/projects/camden-hills/hero.webp",
+    galleryImages: ["/images/projects/camden-hills/01.webp", "/images/projects/camden-hills/02.webp", "/images/projects/camden-hills/03.webp", "/images/projects/camden-hills/04.webp", "/images/projects/camden-hills/05.webp"],
     address: "9624 Camden Hills",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -91,6 +107,8 @@ export const projects: Project[] = [
   },
   {
     slug: "snow-creek",
+    heroImage: "/images/projects/snow-creek/hero.webp",
+    galleryImages: ["/images/projects/snow-creek/01.webp", "/images/projects/snow-creek/02.webp", "/images/projects/snow-creek/03.webp", "/images/projects/snow-creek/04.webp", "/images/projects/snow-creek/05.webp"],
     address: "11468 Snow Creek Ave",
     city: "Las Vegas, NV",
     projectType: "General Contracting",
@@ -103,6 +121,8 @@ export const projects: Project[] = [
   },
   {
     slug: "altura-vista",
+    heroImage: "/images/projects/altura-vista/hero.webp",
+    galleryImages: ["/images/projects/altura-vista/01.webp", "/images/projects/altura-vista/02.webp", "/images/projects/altura-vista/03.webp", "/images/projects/altura-vista/04.webp", "/images/projects/altura-vista/05.webp"],
     address: "11305 Altura Vista Ave",
     city: "Las Vegas, NV",
     projectType: "Home Remodeling",
