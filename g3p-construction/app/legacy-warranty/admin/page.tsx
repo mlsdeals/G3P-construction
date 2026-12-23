@@ -219,7 +219,7 @@ function PropertyItem({ property }: { property: AdminProperty }) {
           {formatDate(term.expires)}
           {term.state === "expired" && <span className="block text-sm text-danger">Expired</span>}
         </Detail>
-        <Detail label="Credit Cap">{formatCents(cap)}</Detail>
+        <Detail label="Coverage Cap">{formatCents(cap)}</Detail>
         <Detail label="Used">{formatCents(used)}</Detail>
         <Detail label="Remaining"><strong className="text-gold-light">{formatCents(remaining)}</strong></Detail>
       </dl>
@@ -305,7 +305,7 @@ function ClaimItem({
         <div className="flex flex-wrap items-center gap-5">
           <button type="submit" className={`${buttonClass} w-full sm:w-auto`}>Save Claim</button>
           <p className="text-silver">
-            Credit deducted: <strong className="text-gold-light">{formatCents(toHundredths(claim.creditDeducted))}</strong>
+            Applied toward cap: <strong className="text-gold-light">{formatCents(toHundredths(claim.creditDeducted))}</strong>
           </p>
         </div>
       </form>

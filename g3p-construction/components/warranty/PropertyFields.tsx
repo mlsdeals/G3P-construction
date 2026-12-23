@@ -25,7 +25,7 @@ export default function PropertyFields({ idPrefix, values }: { idPrefix: string;
     },
     {
       name: "creditCap",
-      label: "Credit Cap ($)",
+      label: "Coverage Cap ($)",
       value: values?.creditCap.toFixed(2) ?? DEFAULT_CREDIT_CAP,
       required: true,
       inputMode: "decimal" as const,

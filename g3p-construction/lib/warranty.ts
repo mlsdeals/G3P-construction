@@ -143,8 +143,8 @@ const MESSAGES: Record<string, string> = {
   claim_closed: "New claims cannot be submitted outside the 6-month warranty term.",
   claim_submitted: "Your claim was submitted. You can follow its status below.",
 
-  property_fields: "Please enter an address, buyer name, valid close of escrow date, credit cap, and (if used) a valid email.",
-  property_cap: "The credit cap cannot be lower than the credits already used on this property.",
+  property_fields: "Please enter an address, buyer name, valid close of escrow date, coverage cap, and (if used) a valid email.",
+  property_cap: "The coverage cap cannot be lower than the coverage already used on this property.",
   property_created: "Property created.",
   property_saved: "Property details saved.",
   property_reset: "Password reset.",
@@ -152,8 +152,8 @@ const MESSAGES: Record<string, string> = {
   property_reactivated: "Property reactivated.",
   not_found: "That record no longer exists.",
   claim_costs: "Labor hours and materials cost must be positive numbers with up to two decimals.",
-  claim_cap: "Not saved: this would push the property's total deductions past its credit cap. Lower the labor or materials, or raise the cap first.",
-  claim_saved: "Claim saved and credit balance updated.",
+  claim_cap: "Not saved: this would push the property's total deductions past its coverage cap. Lower the labor or materials, or raise the cap first.",
+  claim_saved: "Claim saved and remaining coverage updated.",
 };
 
 export type SearchParams = Record<string, string | string[] | undefined>;

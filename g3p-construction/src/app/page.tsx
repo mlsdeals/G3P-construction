@@ -10,8 +10,8 @@ import { siteConfig, teamContacts } from "@/lib/site-config";
 
 const WARRANTY_STATS = [
   { value: "6", unit: "Months", label: "Term" },
-  { value: "$10,000", unit: "Credit", label: "Total cap" },
-  { value: "$50/hr", unit: "Labor", label: "Deducted from credit" },
+  { value: "$10,000", unit: "Cap", label: "Total coverage cap" },
+  { value: "$50/hr", unit: "Labor", label: "Applied toward cap" },
 ];
 
 const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
@@ -74,7 +74,7 @@ export default function HomePage() {
               <p className="mt-4 text-lg text-gold-light">Powered by GGRE Team Investments</p>
               <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-silver">
                 A 6-month limited seller workmanship warranty for buyers of homes renovated by GGRE Team
-                Investments. Each covered repair draws labor and materials from one $10,000 credit.
+                Investments. Each covered repair counts labor and materials toward a combined $10,000 coverage cap.
               </p>
             </div>
           </div>

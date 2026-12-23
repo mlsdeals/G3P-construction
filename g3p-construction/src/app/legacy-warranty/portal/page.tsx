@@ -87,7 +87,7 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
           <>
             {credit.remaining === 0 && (
               <p className="mt-4 leading-relaxed text-silver">
-                The full credit balance for this property has been used, so warranty obligations are fulfilled.
+                The full $10,000 coverage cap for this property has been reached, so warranty obligations are fulfilled.
               </p>
             )}
             <ClaimForm />
@@ -102,7 +102,7 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
       </section>
 
       <section id="claims" className="scroll-mt-28">
-        <h2 className="text-[2rem] leading-none sm:text-5xl">Claim &amp; Credit Ledger</h2>
+        <h2 className="text-[2rem] leading-none sm:text-5xl">Claim &amp; Coverage Ledger</h2>
         {property.claims.length === 0 ? (
           <p className="mt-4 text-silver">No claims have been submitted.</p>
         ) : (
@@ -130,7 +130,7 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
                     <Detail label="Materials">
                       {claim.materialsCost ? formatCents(toHundredths(claim.materialsCost)) : "—"}
                     </Detail>
-                    <Detail label="Total Credit Deducted">
+                    <Detail label="Applied Toward Cap">
                       <strong className="text-lg text-gold-light">{formatCents(toHundredths(claim.creditDeducted))}</strong>
                     </Detail>
                   </dl>

@@ -11,7 +11,7 @@ import { param, type SearchParams } from "@/lib/warranty";
 export const metadata: Metadata = {
   title: "Legacy Warranty",
   description:
-    "Legacy Warranty, powered by GGRE Team Investments: a 6-month Limited Seller Workmanship Warranty with a $10,000 credit.",
+    "Legacy Warranty, powered by GGRE Team Investments: a 6-month Limited Seller Workmanship Warranty with a $10,000 coverage cap.",
   alternates: { canonical: "/legacy-warranty" },
 };
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 // that are not in that document.
 const HOW_IT_WORKS = [
   { title: "6-month term", body: "Coverage runs 6 months from Close of Escrow and applies solely to the original Buyer(s)." },
-  { title: "$10,000 credit", body: "One total cap for labor and materials, across all warranty claims combined." },
+  { title: "$10,000 cap", body: "One total cap for labor and materials, across all warranty claims combined." },
   { title: "$50/hour + materials", body: "Every service visit or repair deducts labor and actual materials cost. Example: 4 hours of labor + $200 in materials = $400." },
   { title: "Achosa first", body: "Seller provides a 2-year Achosa home warranty. Seek coverage there, and under any applicable third-party warranties, first." },
   { title: "7-day written notice", body: "Send written notice of a claim within 7 calendar days of discovering the issue." },
@@ -59,7 +59,7 @@ export default function LegacyWarrantyPage({ searchParams }: { searchParams: Sea
             />
           </div>
           <div className="relative min-w-0">
-            <p className="eyebrow rise">6 months · $10,000 credit</p>
+            <p className="eyebrow rise">6 months · $10,000 cap</p>
             <h1 className="rise mt-5 text-[clamp(3rem,15.2vw,7rem)] leading-[0.94] tracking-[-0.045em]" style={{ "--i": 1 } as React.CSSProperties}>
               <span className="text-gold-metal block">Legacy</span> Warranty
             </h1>
@@ -68,7 +68,7 @@ export default function LegacyWarrantyPage({ searchParams }: { searchParams: Sea
             </p>
             <p className="rise mt-4 max-w-xl text-lg leading-relaxed text-silver" style={{ "--i": 3 } as React.CSSProperties}>
               A 6-month Limited Seller Workmanship Warranty from GGRE Team Investments LLC (Seller), with a
-              $10,000 credit for covered repairs.
+              $10,000 cap for covered repairs.
             </p>
             <CTAButton href="#portal-login" className="mt-8 min-h-[62px] w-full text-lg sm:w-auto sm:px-10">
               Property Portal Login
@@ -80,9 +80,9 @@ export default function LegacyWarrantyPage({ searchParams }: { searchParams: Sea
       <div className="rule" />
       <section className="shell py-16 sm:py-24">
         <SectionHeading eyebrow="01 · The Terms" title="How it works" />
-        <dl className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-10 flex flex-wrap justify-center gap-3">
           {HOW_IT_WORKS.map((item) => (
-            <div key={item.title} className="panel reveal p-6 sm:p-7">
+            <div key={item.title} className="panel reveal w-full p-6 sm:w-[calc(50%-0.375rem)] sm:p-7 lg:w-[calc((100%-1.5rem)/3)]">
               <dt className="text-2xl font-bold uppercase leading-tight tracking-display text-chrome">{item.title}</dt>
               <dd className="mt-3 leading-relaxed text-silver">{item.body}</dd>
             </div>
@@ -97,7 +97,7 @@ export default function LegacyWarrantyPage({ searchParams }: { searchParams: Sea
             <p className="eyebrow">02 · Homeowners</p>
             <h2 className="mt-4 text-4xl leading-none">Property Portal Login</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-silver">
-              View your credit balance, submit a claim, and follow its status.
+              View your remaining coverage, submit a claim, and follow its status.
             </p>
             <form action="/api/legacy-warranty/login" method="post" className="mt-7 space-y-5">
               <Notice error={param(searchParams, "error")} />
@@ -118,7 +118,7 @@ export default function LegacyWarrantyPage({ searchParams }: { searchParams: Sea
             behalf of Seller prior to Close of Escrow.
           </p>
           <p className="mt-5 text-[17px] leading-relaxed text-silver">
-            Coverage is for workmanship defects only. Once $10,000 in credits has been used, warranty
+            Coverage is for workmanship defects only. Once the $10,000 coverage cap has been reached, warranty
             obligations are fulfilled.
           </p>
         </div>

@@ -81,13 +81,13 @@ export function CreditMeter({ cap, used, remaining }: { cap: number; used: numbe
   return (
     <section aria-labelledby="credit-balance" className="panel panel-gold overflow-hidden p-6 sm:p-10">
       <h2 id="credit-balance" className="eyebrow">
-        Credit Balance
+        Coverage Cap
       </h2>
       <p className="text-gold-metal mt-5 text-[clamp(2.75rem,13.5vw,5rem)] font-bold leading-none tracking-display">{formatCents(remaining)}</p>
-      <p className="mt-3 text-silver">Credits remaining</p>
+      <p className="mt-3 text-silver">Remaining coverage</p>
       <div
         role="progressbar"
-        aria-label="Credits remaining"
+        aria-label="Remaining coverage"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}
@@ -98,11 +98,11 @@ export function CreditMeter({ cap, used, remaining }: { cap: number; used: numbe
       </div>
       <dl className="mt-6 grid grid-cols-2 gap-6">
         <div>
-          <dt className="label">Total credits</dt>
+          <dt className="label">Total cap</dt>
           <dd className="mt-1.5 font-mono text-lg text-chrome">{formatCents(cap)}</dd>
         </div>
         <div>
-          <dt className="label">Credits used</dt>
+          <dt className="label">Coverage used</dt>
           <dd className="mt-1.5 font-mono text-lg text-chrome">{formatCents(used)}</dd>
         </div>
       </dl>
