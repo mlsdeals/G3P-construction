@@ -42,6 +42,23 @@ if (!process.env.DATABASE_URL) {
         });
         console.log("[db-sync] Seeded GalindoGroup3338 (pending buyer activation)");
       }
+      const existingTest = await prisma.warrantyProperty.findFirst({
+        where: { loginCode: { equals: "GalindoGroup9999", mode: "insensitive" } },
+      });
+      if (!existingTest) {
+        await prisma.warrantyProperty.create({
+          data: {
+            loginCode: "GalindoGroup9999",
+            address: "1234 Test Property Way, Las Vegas, NV 89135",
+            buyerName: "Test Buyer",
+            closeOfEscrow: new Date("2026-12-23T00:00:00.000Z"),
+            creditCap: 10000,
+            passwordHash: null,
+            notes: "Internal test account for previewing the buyer activation and dashboard flow.",
+          },
+        });
+        console.log("[db-sync] Seeded GalindoGroup9999 test account (pending buyer activation)");
+      }
     } catch (err) {
       console.error("[db-sync] Warranty seed check skipped:", err);
     } finally {
