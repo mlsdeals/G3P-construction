@@ -76,60 +76,68 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
   const credentials = token ? takeCredentials(token) : null;
 
   return (
-    <div className="max-w-container mx-auto px-6 lg:px-10 py-12 sm:py-16 space-y-14">
+    <div className="shell space-y-14 py-9 sm:space-y-20 sm:py-16">
       <header className="flex flex-wrap items-center justify-between gap-6">
-        <h1 className="font-display text-3xl sm:text-4xl text-ink-950">Legacy Warranty Admin</h1>
+        <div>
+          <p className="eyebrow">Team Admin</p>
+          <h1 className="mt-4 text-[2.1rem] leading-none sm:text-6xl">Legacy Warranty Admin</h1>
+        </div>
         <form action="/api/legacy-warranty/admin/logout" method="post">
           <button type="submit" className={quietButtonClass}>Log Out</button>
         </form>
+        <nav aria-label="Admin sections" className="grid w-full grid-cols-3 gap-2 sm:flex">
+          <a href="#create" className="btn btn-quiet px-2 sm:px-6">Create</a>
+          <a href="#properties" className="btn btn-quiet px-2 sm:px-6">Properties</a>
+          <a href="#claims" className="btn btn-quiet px-2 sm:px-6">Claims</a>
+        </nav>
       </header>
 
       <Notice error={error} success={param(searchParams, "success")} />
 
       {credentials && (
-        <section className="border-2 border-gold-500 bg-gold-100 p-7 sm:p-10">
-          <h2 className="font-display text-2xl text-ink-950">Give these to the buyer now</h2>
-          <p className="mt-2 text-sm text-ink-700">
+        <section className="panel panel-gold p-6 sm:p-10">
+          <h2 className="text-[2rem] leading-none sm:text-5xl">Give these to the buyer now</h2>
+          <p className="mt-3 leading-relaxed text-silver">
             The password is shown only once. If it is lost, use Reset Password to create a new one.
           </p>
           <dl className="mt-6 grid sm:grid-cols-3 gap-6">
             <Detail label="Property">{credentials.address}</Detail>
             <Detail label="Property Code">
-              <span className="select-all font-mono text-xl">{credentials.loginCode}</span>
+              <span className="select-all break-all font-mono text-2xl font-bold text-gold-light">{credentials.loginCode}</span>
             </Detail>
             <Detail label="Password">
-              <span className="select-all font-mono text-xl">{credentials.password}</span>
+              <span className="select-all break-all font-mono text-2xl font-bold text-gold-light">{credentials.password}</span>
             </Detail>
           </dl>
         </section>
       )}
       {token && !credentials && (
-        <p className="border border-ink-200 bg-paper-100 px-5 py-4 text-sm text-ink-700">
+        <p className="rounded-xl border border-chrome/20 bg-carbon px-5 py-4 leading-relaxed text-silver">
           That password has already been shown. Use Reset Password on the property if you need a new one.
         </p>
       )}
 
-      <section>
-        <h2 className="font-display text-2xl text-ink-950">Create Property</h2>
-        <form action="/api/legacy-warranty/admin/properties" method="post" className="mt-6 space-y-6 border border-ink-100 p-6 sm:p-8">
+      <section id="create" className="scroll-mt-24">
+        <h2 className="text-[2rem] leading-none sm:text-5xl">Create Property</h2>
+        <form action="/api/legacy-warranty/admin/properties" method="post" className="panel mt-7 space-y-6 p-5 sm:p-8">
           <PropertyFields idPrefix="new" />
-          <SubmitButton pendingLabel="Creating…" className={buttonClass}>Create Property &amp; Login</SubmitButton>
+          <SubmitButton pendingLabel="Creating…" className={`${buttonClass} w-full sm:w-auto`}>Create Property &amp; Login</SubmitButton>
         </form>
       </section>
 
-      <section>
-        <h2 className="font-display text-2xl text-ink-950">Properties ({properties.length})</h2>
-        <ul className="mt-6 space-y-5">
+      <section id="properties" className="scroll-mt-24">
+        <h2 className="text-[2rem] leading-none sm:text-5xl">Properties ({properties.length})</h2>
+        <ul className="mt-7 space-y-4">
           {properties.map((property) => (
             <PropertyItem key={property.id} property={property} />
           ))}
         </ul>
-        {properties.length === 0 && <p className="mt-4 text-sm text-ink-600">No properties yet.</p>}
+        {properties.length === 0 && <p className="mt-4 text-silver">No properties yet.</p>}
       </section>
 
-      <section id="claims" className="scroll-mt-28">
-        <h2 className="font-display text-2xl text-ink-950">Claims ({claims.length})</h2>
-        <form action="/legacy-warranty/admin#claims" method="get" className="mt-6 flex flex-wrap items-end gap-4">
+      <section id="claims" className="scroll-mt-24">
+        <h2 className="text-[2rem] leading-none sm:text-5xl">Claims ({claims.length})</h2>
+        <form action="/legacy-warranty/admin#claims" method="get" className="mt-7 flex flex-wrap items-end gap-4">
           <div className="w-full sm:w-72">
             <label htmlFor="property" className={labelClass}>Property</label>
             <select id="property" name="property" defaultValue={propertyFilter} className={inputClass}>
@@ -146,14 +154,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
               <StatusOptions />
             </select>
           </div>
-          <button type="submit" className={buttonClass}>Filter</button>
+          <button type="submit" className={`${buttonClass} w-full sm:w-auto`}>Filter</button>
         </form>
-        <ul className="mt-8 space-y-6">
+        <ul className="mt-7 space-y-4">
           {claims.map((claim) => (
             <ClaimItem key={claim.id} claim={claim} propertyFilter={propertyFilter} statusFilter={statusFilter} />
           ))}
         </ul>
-        {claims.length === 0 && <p className="mt-4 text-sm text-ink-600">No claims match.</p>}
+        {claims.length === 0 && <p className="mt-4 text-silver">No claims match.</p>}
       </section>
     </div>
   );
@@ -161,18 +169,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
 
 function AdminLogin({ error }: { error: string }) {
   return (
-    <section className="mx-auto max-w-md px-6 py-20">
-      <h1 className="font-display text-3xl text-ink-950">Team Admin</h1>
-      {adminLoginEnabled() ? (
-        <form action="/api/legacy-warranty/admin/login" method="post" className="mt-8 space-y-6">
-          <Notice error={error} />
-          <Field id="password" label="Admin Password" type="password" required autoComplete="current-password" />
-          <button type="submit" className={`${buttonClass} w-full`}>Sign In</button>
-        </form>
-      ) : (
-        <p role="alert" className="mt-6 text-sm leading-relaxed text-ink-700">{messageFor("admin_disabled")}</p>
-      )}
-      <Link href="/legacy-warranty" className="mt-8 inline-block text-sm text-ink-600 underline hover:text-gold-700">
+    <section className="mx-auto max-w-lg px-5 py-12 sm:py-24">
+      <div className="panel panel-gold p-5 py-8 sm:p-10">
+        <p className="eyebrow">Legacy Warranty</p>
+        <h1 className="mt-4 text-5xl leading-none">Team Admin</h1>
+        {adminLoginEnabled() ? (
+          <form action="/api/legacy-warranty/admin/login" method="post" className="mt-8 space-y-6">
+            <Notice error={error} />
+            <Field id="password" label="Admin Password" type="password" required autoComplete="current-password" />
+            <button type="submit" className={`${buttonClass} w-full`}>Sign In</button>
+          </form>
+        ) : (
+          <p role="alert" className="mt-6 leading-relaxed text-silver">{messageFor("admin_disabled")}</p>
+        )}
+      </div>
+      <Link href="/legacy-warranty" className="tap mt-5 text-muted">
         Back to Legacy Warranty
       </Link>
     </section>
@@ -190,42 +201,45 @@ function PropertyItem({ property }: { property: AdminProperty }) {
   const { cap, used, remaining } = creditSummary(property.creditCap, property.claims);
   const action = `/api/legacy-warranty/admin/properties/${property.id}`;
   return (
-    <li className={`border border-ink-100 p-6 sm:p-8 ${property.active ? "" : "bg-paper-100"}`}>
+    <li className={`panel p-5 sm:p-8 ${property.active ? "" : "border-dashed opacity-75"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h3 className="min-w-0 break-words font-display text-xl text-ink-950">{property.address}</h3>
-        <span className="text-xs font-medium tracking-[0.1em] uppercase text-ink-600">
+        <h3 className="min-w-0 break-words text-2xl leading-tight">{property.address}</h3>
+        <span className={`label ${property.active ? "!text-gold-light" : ""}`}>
           {property.active ? "Active" : "Inactive"}
         </span>
       </div>
-      <dl className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <Detail label="Buyer">
+      <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
+        <Detail label="Buyer" className="col-span-2 sm:col-span-1">
           {property.buyerName}
-          {property.buyerEmail && <span className="block text-ink-600">{property.buyerEmail}</span>}
+          {property.buyerEmail && <span className="block text-sm text-muted">{property.buyerEmail}</span>}
         </Detail>
         <Detail label="Login Code"><span className="font-mono">{property.loginCode}</span></Detail>
         <Detail label="Close of Escrow">{formatDate(property.closeOfEscrow)}</Detail>
         <Detail label="Expiration">
           {formatDate(term.expires)}
-          {term.state === "expired" && <span className="block text-red-800">Expired</span>}
+          {term.state === "expired" && <span className="block text-sm text-danger">Expired</span>}
         </Detail>
         <Detail label="Credit Cap">{formatCents(cap)}</Detail>
         <Detail label="Used">{formatCents(used)}</Detail>
-        <Detail label="Remaining"><strong>{formatCents(remaining)}</strong></Detail>
+        <Detail label="Remaining"><strong className="text-gold-light">{formatCents(remaining)}</strong></Detail>
       </dl>
-      {property.notes && <p className="mt-5 whitespace-pre-wrap break-words text-sm text-ink-600">{property.notes}</p>}
+      {property.notes && <p className="mt-5 whitespace-pre-wrap break-words text-muted">{property.notes}</p>}
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:flex">
         <IntentButton action={action} intent="reset-password">Reset Password</IntentButton>
         <IntentButton action={action} intent={property.active ? "deactivate" : "reactivate"}>
           {property.active ? "Deactivate" : "Reactivate"}
         </IntentButton>
       </div>
-      <details className="mt-5 border-t border-ink-100 pt-5">
-        <summary className="cursor-pointer text-sm font-medium text-ink-950 hover:text-gold-700">Edit details</summary>
+      <details className="group mt-6 border-t border-chrome/[0.14] pt-2">
+        <summary className="tap w-full cursor-pointer justify-between font-medium text-chrome">
+          Edit details
+          <span aria-hidden="true" className="text-2xl font-normal text-gold transition-transform duration-300 group-open:rotate-45">+</span>
+        </summary>
         <form action={action} method="post" className="mt-5 space-y-6">
           <input type="hidden" name="intent" value="edit" />
           <PropertyFields idPrefix={property.id} values={property} />
-          <button type="submit" className={buttonClass}>Save Details</button>
+          <button type="submit" className={`${buttonClass} w-full sm:w-auto`}>Save Details</button>
         </form>
       </details>
     </li>
@@ -236,7 +250,7 @@ function IntentButton({ action, intent, children }: { action: string; intent: st
   return (
     <form action={action} method="post">
       <input type="hidden" name="intent" value={intent} />
-      <button type="submit" className={quietButtonClass}>{children}</button>
+      <button type="submit" className={`${quietButtonClass} w-full px-3 sm:px-5`}>{children}</button>
     </form>
   );
 }
@@ -252,20 +266,20 @@ function ClaimItem({
 }) {
   const id = (name: string) => `${claim.id}-${name}`;
   return (
-    <li className="border border-ink-100 p-6 sm:p-8">
+    <li className="panel p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h3 className="min-w-0 break-words font-display text-xl text-ink-950">{claim.title}</h3>
+        <h3 className="min-w-0 break-words text-2xl leading-tight">{claim.title}</h3>
         <StatusBadge status={claim.status} />
       </div>
-      <p className="mt-2 text-sm text-ink-700">{claim.property.address} · {claim.property.buyerName}</p>
-      <p className="mt-1 text-xs text-ink-600">
+      <p className="mt-3 text-silver">{claim.property.address} · {claim.property.buyerName}</p>
+      <p className="mt-1 text-sm leading-relaxed text-muted">
         Submitted {formatTimestamp(claim.createdAt)} · Discovered {formatDate(claim.dateDiscovered)}
         {[claim.category, claim.location].filter(Boolean).map((part) => ` · ${part}`)}
       </p>
-      <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700">{claim.description}</p>
+      <p className="mt-4 whitespace-pre-wrap break-words leading-relaxed text-silver">{claim.description}</p>
       <PhotoThumbs photos={claim.photos} />
 
-      <form action={`/api/legacy-warranty/admin/claims/${claim.id}`} method="post" className="mt-6 space-y-5 border-t border-ink-100 pt-6">
+      <form action={`/api/legacy-warranty/admin/claims/${claim.id}`} method="post" className="mt-6 space-y-5 border-t border-chrome/[0.14] pt-6">
         <input type="hidden" name="filter-property" value={propertyFilter} />
         <input type="hidden" name="filter-status" value={statusFilter} />
         <div className="grid sm:grid-cols-3 gap-5">
@@ -289,9 +303,9 @@ function ClaimItem({
           <textarea id={id("notes")} name="teamNotes" rows={3} maxLength={4000} defaultValue={claim.teamNotes ?? ""} className={inputClass} />
         </div>
         <div className="flex flex-wrap items-center gap-5">
-          <button type="submit" className={buttonClass}>Save Claim</button>
-          <p className="text-sm text-ink-700">
-            Credit deducted: <strong>{formatCents(toHundredths(claim.creditDeducted))}</strong>
+          <button type="submit" className={`${buttonClass} w-full sm:w-auto`}>Save Claim</button>
+          <p className="text-silver">
+            Credit deducted: <strong className="text-gold-light">{formatCents(toHundredths(claim.creditDeducted))}</strong>
           </p>
         </div>
       </form>

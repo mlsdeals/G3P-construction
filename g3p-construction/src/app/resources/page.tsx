@@ -14,42 +14,42 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <>
-      <section className="bg-ink-950 text-paper-50 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10">
-          <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">Resources</p>
+      <section className="border-b border-chrome/[0.14] py-20">
+        <div className="shell">
+          <p className="eyebrow mb-5">Resources</p>
           <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">
             Plan your project with confidence.
           </h1>
-          <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">
+          <p className="mt-6 max-w-xl text-silver leading-relaxed">
             Practical advice to help Las Vegas homeowners and investors ask better questions and
             make better decisions before work begins.
           </p>
         </div>
       </section>
 
-      <section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+      <section className="shell py-16 sm:py-20 lg:py-24">
         <SectionHeading eyebrow="Articles" title="Start here" />
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {articles.map((article) => (
             <Link
               key={article.slug}
               href={`/resources/${article.slug}`}
-              className="group border border-ink-100 p-7 hover:border-gold-500 transition-colors"
+              className="group border border-chrome/[0.14] p-7 hover:border-gold transition-colors"
             >
-              <span className="text-xs font-medium tracking-[0.14em] uppercase text-gold-700">
+              <span className="text-xs font-medium tracking-[0.14em] uppercase text-gold">
                 {article.category}
               </span>
-              <h3 className="mt-3 font-display text-lg text-ink-950 group-hover:text-gold-700">
+              <h3 className="mt-3 font-display text-lg text-chrome group-hover:text-gold-light">
                 {article.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-600">{article.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-silver">{article.description}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="bg-paper-100 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+      <section className="border-y border-chrome/[0.14] bg-carbon/70 py-20">
+        <div className="shell flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <SectionHeading
             title="Have a question about your project?"
             description="Permits, budgets, bids, or where to begin: tell us what you're planning and we'll talk it through."

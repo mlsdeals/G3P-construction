@@ -1,58 +1,36 @@
 import Link from "next/link";
-import { Project } from "@/lib/projects-data";
+import { Project, projectNumber } from "@/lib/projects-data";
+import Arrow from "./Arrow";
+import ProjectArt from "./ProjectArt";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, className = "" }: { project: Project; className?: string }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="group block">
-      <div className="relative aspect-[4/3] overflow-hidden bg-ink-900">
-        <ProjectArt />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
-        <span className="absolute top-4 left-4 text-[11px] tracking-[0.18em] uppercase text-gold-300 border border-gold-400/50 px-2.5 py-1">
-          {project.projectType}
-        </span>
-        <span className="absolute bottom-4 left-4 text-[11px] tracking-[0.1em] uppercase text-paper-50/80">
-          View Project
-        </span>
+    <Link
+      href={`/projects/${project.slug}`}
+      className={`panel group block overflow-hidden transition-[transform,border-color,box-shadow] duration-500 ease-out active:scale-[0.985] active:border-gold/60 md:hover:-translate-y-1.5 md:hover:border-gold/60 md:hover:shadow-[0_30px_70px_-30px_rgba(200,165,106,0.45)] ${className}`}
+    >
+      <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out md:group-hover:scale-[1.04]">
+        <ProjectArt slug={project.slug} />
       </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-display text-lg text-ink-950 group-hover:text-gold-700 transition-colors">
-            {project.address}
-          </h3>
-          <p className="text-sm text-ink-600">{project.city}</p>
+      <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/10 to-transparent" />
+
+      <div className="relative flex h-full min-h-[inherit] flex-col justify-between p-5 sm:p-7">
+        <div className="flex items-start justify-between gap-4 font-mono text-xs">
+          <span className="font-bold tracking-mono text-gold-light">{projectNumber(project)}</span>
+          <span className="rounded-full border border-chrome/20 bg-obsidian/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.1em] text-silver">
+            {project.projectType}
+          </span>
         </div>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="mt-1.5 shrink-0 text-ink-400 group-hover:text-gold-700 transition-colors"
-        >
-          <path d="M7 17 17 7M7 7h10v10" />
-        </svg>
+        <div className="flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <h3 className="text-[1.6rem] font-bold uppercase leading-none tracking-display sm:text-3xl">{project.address}</h3>
+            <p className="label mt-3">{project.city}</p>
+          </div>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-obsidian/60 text-gold-light transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
+            <Arrow />
+          </span>
+        </div>
       </div>
     </Link>
-  );
-}
-
-// Decorative line art in the brand style.
-export function ProjectArt() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 400 300"
-      preserveAspectRatio="xMidYMid slice"
-      className="h-full w-full"
-    >
-      <rect width="400" height="300" fill="#1c1c1c" />
-      <g stroke="#b8863c" strokeOpacity="0.35" strokeWidth="1">
-        <path d="M0 220 L140 110 L260 110 L400 220" fill="none" />
-        <path d="M60 300 L60 170 L200 90 L340 170 L340 300" fill="none" />
-        <line x1="0" y1="260" x2="400" y2="260" />
-      </g>
-      <circle cx="200" cy="150" r="2" fill="#dcb878" />
-    </svg>
   );
 }

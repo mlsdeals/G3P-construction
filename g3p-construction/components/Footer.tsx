@@ -1,40 +1,91 @@
 import Link from "next/link";
 import { getPublicLicense, siteConfig } from "@/lib/site-config";
+import Logo from "./Logo";
+
+// textLength pins each line to the full width of its box at any screen size.
+function Wordmark() {
+  const chrome = (id: string) => (
+    <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stopColor="#F4F5F6" />
+      <stop offset="0.35" stopColor="#C5C9CE" />
+      <stop offset="0.7" stopColor="#777D84" />
+      <stop offset="1" stopColor="#D9DCE0" />
+    </linearGradient>
+  );
+  const text = "font-display font-bold tracking-normal";
+  return (
+    <>
+      <p className="sr-only">{siteConfig.name}</p>
+      {/* Phones: two stacked lines so the letters stay huge. */}
+      <svg aria-hidden="true" viewBox="0 0 1000 540" className="block w-full md:hidden">
+        <defs>{chrome("chrome-stacked")}</defs>
+        <g fill="url(#chrome-stacked)" className={text}>
+          <text x="-28" y="400" fontSize="555" textLength="1040" lengthAdjust="spacingAndGlyphs">G3P</text>
+          <text x="-7" y="537" fontSize="139" textLength="1015" lengthAdjust="spacingAndGlyphs">CONSTRUCTION</text>
+        </g>
+      </svg>
+      <svg aria-hidden="true" viewBox="0 0 1000 82" className="hidden w-full md:block">
+        <defs>{chrome("chrome-line")}</defs>
+        <text x="-5" y="79" fontSize="107.4" textLength="1012" lengthAdjust="spacingAndGlyphs" fill="url(#chrome-line)" className={text}>
+          G3P CONSTRUCTION
+        </text>
+      </svg>
+    </>
+  );
+}
 
 export default function Footer() {
   // Null until a real number replaces the TODO value in site-config.ts.
   const license = getPublicLicense();
-  const link = "hover:text-gold-400 transition-colors";
+  const { address } = siteConfig;
 
   return (
-    <footer className="bg-ink-950 text-ink-200">
-      <div className="max-w-container mx-auto px-6 lg:px-10 py-12">
-        <div className="flex flex-col md:flex-row md:justify-between gap-9">
-          <div>
-            <div className="font-display text-lg tracking-wide text-paper-50">
-              G3P <span className="text-gold-400">CONSTRUCTION</span>
+    <footer className="relative">
+      <div className="rule" />
+      <div className="bg-gradient-to-b from-transparent to-carbon">
+        <div className="shell pb-10 pt-16 sm:pt-24">
+          <Wordmark />
+          <p className="mt-7 font-mono text-[13px] uppercase leading-relaxed tracking-mono text-silver sm:text-base">
+            {siteConfig.tagline}
+          </p>
+
+          <div className="mt-12 grid gap-10 border-t border-chrome/20 pt-10 md:grid-cols-[1.6fr_1fr_1fr]">
+            <div>
+              <Logo className="h-8 w-auto" />
+              <p className="mt-5 max-w-xs leading-relaxed text-muted">
+                Remodeling and renovation for Las Vegas homeowners and investors.
+              </p>
             </div>
-            <p className="mt-2 text-xs tracking-[0.1em] uppercase text-gold-400">{siteConfig.tagline}</p>
+            <nav aria-label="Footer">
+              <p className="label font-bold">Navigate</p>
+              <ul className="mt-2 text-[17px]">
+                <li><Link href="/projects" className="tap">Projects</Link></li>
+                <li><Link href="/legacy-warranty" className="tap">Legacy Warranty</Link></li>
+              </ul>
+            </nav>
+            <div>
+              <p className="label font-bold">Contact</p>
+              <ul className="mt-2 text-[17px]">
+                <li><a href={siteConfig.phoneHref} className="tap">{siteConfig.phone}</a></li>
+                <li><a href={`mailto:${siteConfig.email}`} className="tap">{siteConfig.email}</a></li>
+                <li className="pt-2 text-sm leading-relaxed text-muted">
+                  {siteConfig.hoursShort}
+                  <br />
+                  {address.addressLocality}, {address.addressRegion}
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <ul className="space-y-2.5 text-sm">
-            <li><Link href="/projects" className={link}>Projects</Link></li>
-            <li><Link href="/legacy-warranty" className={link}>Legacy Warranty</Link></li>
-          </ul>
-
-          <ul className="space-y-2.5 text-sm">
-            <li><a href={siteConfig.phoneHref} className={link}>{siteConfig.phone}</a></li>
-            <li><a href={`mailto:${siteConfig.email}`} className={link}>{siteConfig.email}</a></li>
-            <li>{siteConfig.hours}</li>
-            <li>{siteConfig.address.addressLocality}, {siteConfig.address.addressRegion}</li>
-          </ul>
-        </div>
-
-        <div className="mt-10 pt-6 border-t border-ink-800 flex flex-col sm:flex-row sm:justify-between gap-3 text-xs text-ink-400">
-          <p>© {new Date().getFullYear()} G3P Construction. All rights reserved.{license && ` NV License #${license}.`}</p>
-          <div className="flex gap-5">
-            <Link href="/privacy" className={link}>Privacy Policy</Link>
-            <Link href="/terms" className={link}>Terms</Link>
+          <div className="mt-10 flex flex-col gap-1 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} {siteConfig.name}
+              {license && ` · NV License #${license}`}
+            </p>
+            <div className="flex gap-7">
+              <Link href="/privacy" className="tap">Privacy</Link>
+              <Link href="/terms" className="tap">Terms</Link>
+            </div>
           </div>
         </div>
       </div>

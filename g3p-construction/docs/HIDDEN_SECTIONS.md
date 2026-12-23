@@ -1,5 +1,13 @@
 # Hidden Sections
 
+> **After the obsidian-and-gold redesign (December 23, 2026):** the snippets below
+> already use the new dark palette. Three locations changed:
+>
+> - Header and mobile menu links now share one `navLinks` list in
+>   `src/components/NavLinks.tsx`. Edit that instead of `Header.tsx` and `MobileMenu.tsx`.
+> - Footer links use `className="tap"`.
+> - `HeroArt` was removed. Leave it out of the Final CTA snippet.
+
 **Date hidden:** December 22, 2026, per Ashton.
 
 **What was hidden:** Process ("How We Work" / "Our Process") and Resources (the
@@ -54,7 +62,7 @@ and add `robots: { index: false, follow: true }` to each page's `metadata`.
    ```
 2. In `src/components/Footer.tsx`, add this to the Company list after About:
    ```tsx
-   <li><Link href="/our-process" className="hover:text-gold-400 transition-colors">Our Process</Link></li>
+   <li><Link href="/our-process" className="hover:text-gold-light transition-colors">Our Process</Link></li>
    ```
 3. In `src/app/page.tsx`, add the import:
    ```tsx
@@ -63,7 +71,7 @@ and add `robots: { index: false, follow: true }` to each page's `metadata`.
 4. In the same file, add this section between "WHY G3P" and "FEATURED PROJECTS":
    ```tsx
    {/* PROCESS */}
-   <section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+   <section className="shell py-16 sm:py-20 lg:py-24">
      <SectionHeading
        eyebrow="How We Work"
        title="Our Process"
@@ -75,7 +83,7 @@ and add `robots: { index: false, follow: true }` to each page's `metadata`.
      <div className="mt-10">
        <Link
          href="/our-process"
-         className="text-xs font-medium tracking-[0.14em] uppercase text-ink-950 hover:text-gold-700"
+         className="text-xs font-medium tracking-[0.14em] uppercase text-chrome hover:text-gold-light"
        >
          See the Full Process →
        </Link>
@@ -93,7 +101,7 @@ and add `robots: { index: false, follow: true }` to each page's `metadata`.
    ```
 2. In `src/components/Footer.tsx`, add this to the Company list before Contact:
    ```tsx
-   <li><Link href="/resources" className="hover:text-gold-400 transition-colors">Resources</Link></li>
+   <li><Link href="/resources" className="hover:text-gold-light transition-colors">Resources</Link></li>
    ```
 3. Run the copy command above, then `npm run build`.
 
@@ -149,8 +157,8 @@ for d in app components lib; do diff -rq $d src/$d; done   # should print nothin
 2. **Footer: About and Contact.** In `src/components/Footer.tsx`, add to the list
    that holds Projects:
    ```tsx
-   <li><Link href="/about" className={link}>About</Link></li>
-   <li><Link href="/contact" className={link}>Contact</Link></li>
+   <li><Link href="/about" className="tap">About</Link></li>
+   <li><Link href="/contact" className="tap">Contact</Link></li>
    ```
 3. **Footer: Services column.** Add the import, then the list next to the others:
    ```tsx
@@ -160,7 +168,7 @@ for d in app components lib; do diff -rq $d src/$d; done   # should print nothin
    <ul className="space-y-2.5 text-sm">
      {services.map((s) => (
        <li key={s.slug}>
-         <Link href={`/services/${s.slug}`} className={link}>{s.shortName}</Link>
+         <Link href={`/services/${s.slug}`} className="tap">{s.shortName}</Link>
        </li>
      ))}
    </ul>
@@ -189,7 +197,7 @@ Imports: `ServiceCard` from `@/components/ServiceCard` and `services` from `@/li
 
 ```tsx
 {/* CORE SERVICES */}
-<section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+<section className="shell py-16 sm:py-20 lg:py-24">
   <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
     <SectionHeading
       eyebrow="What We Do"
@@ -198,7 +206,7 @@ Imports: `ServiceCard` from `@/components/ServiceCard` and `services` from `@/li
     />
     <Link
       href="/services"
-      className="text-xs font-medium tracking-[0.14em] uppercase text-ink-950 hover:text-gold-700 whitespace-nowrap"
+      className="text-xs font-medium tracking-[0.14em] uppercase text-chrome hover:text-gold-light whitespace-nowrap"
     >
       View All Services →
     </Link>
@@ -217,14 +225,13 @@ No extra imports.
 
 ```tsx
 {/* WHY G3P */}
-<section className="bg-ink-950 text-paper-50 py-16 sm:py-20 lg:py-24">
-  <div className="max-w-container mx-auto px-6 lg:px-10">
+<section className="border-b border-chrome/[0.14] py-16 sm:py-20 lg:py-24">
+  <div className="shell">
     <SectionHeading
       eyebrow="Why G3P"
       title="Three principles. No exceptions."
-      dark
     />
-    <div className="mt-14 grid md:grid-cols-3 gap-px bg-ink-800">
+    <div className="mt-14 grid md:grid-cols-3 gap-px bg-chrome/[0.14]">
       {[
         {
           title: "Quality",
@@ -239,9 +246,9 @@ No extra imports.
           body: "A finished project measured against the goal you started with: a home that works better or a property ready for market.",
         },
       ].map((item) => (
-        <div key={item.title} className="bg-ink-900 p-10">
-          <h3 className="font-display italic text-2xl text-gold-300">{item.title}</h3>
-          <p className="mt-4 text-sm leading-relaxed text-ink-200">{item.body}</p>
+        <div key={item.title} className="bg-carbon p-10">
+          <h3 className="font-display text-2xl text-gold">{item.title}</h3>
+          <p className="mt-4 text-sm leading-relaxed text-silver">{item.body}</p>
         </div>
       ))}
     </div>
@@ -255,7 +262,7 @@ No extra imports.
 
 ```tsx
 {/* WHO WE WORK WITH */}
-<section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+<section className="shell py-16 sm:py-20 lg:py-24">
   <SectionHeading eyebrow="Who We Work With" title="Your goals set the plan." />
   <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
     {[
@@ -264,9 +271,9 @@ No extra imports.
       { title: "Realtors", body: "A responsive construction partner for your listings and your clients." },
       { title: "Property Owners", body: "Repairs and upgrades that get a property ready to sell or lease." },
     ].map((item) => (
-      <div key={item.title} className="border border-ink-100 p-7">
-        <h3 className="font-display text-lg text-ink-950">{item.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-ink-600">{item.body}</p>
+      <div key={item.title} className="border border-chrome/[0.14] p-7">
+        <h3 className="font-display text-lg text-chrome">{item.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-silver">{item.body}</p>
       </div>
     ))}
   </div>
@@ -279,8 +286,8 @@ No extra imports.
 
 ```tsx
 {/* SERVICE AREA */}
-<section className="bg-paper-100 py-16 sm:py-20 lg:py-24">
-  <div className="max-w-container mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+<section className="border-y border-chrome/[0.14] bg-carbon/70 py-16 sm:py-20 lg:py-24">
+  <div className="shell grid lg:grid-cols-2 gap-14 items-center">
     <div>
       <SectionHeading
         eyebrow="Service Area"
@@ -292,7 +299,7 @@ No extra imports.
       {siteConfig.serviceAreas.map((area) => (
         <span
           key={area}
-          className="border border-ink-200 px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase text-ink-700"
+          className="border border-chrome/[0.14] px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase text-silver"
         >
           {area}
         </span>
@@ -304,21 +311,18 @@ No extra imports.
 
 ### Final CTA
 
-`HeroArt` no longer takes `subtle`. Use `<HeroArt />`, or restore the prop from git for the fainter artwork.
-
 ```tsx
 {/* FINAL CTA */}
-<section className="bg-ink-950 text-paper-50 py-20 sm:py-24 lg:py-28 relative overflow-hidden">
-  <HeroArt />
-  <div className="relative max-w-container mx-auto px-6 lg:px-10 text-center">
+<section className="border-b border-chrome/[0.14] py-20 sm:py-24 lg:py-28 relative overflow-hidden">
+  <div className="relative shell text-center">
     <h2 className="font-display text-4xl sm:text-5xl leading-tight max-w-2xl mx-auto">
-      Let&rsquo;s build something <span className="italic text-gold-300">better.</span>
+      Let&rsquo;s build something <span className="text-gold">better.</span>
     </h2>
-    <p className="mt-5 text-ink-200 max-w-md mx-auto">
+    <p className="mt-5 text-silver max-w-md mx-auto">
       Tell us what you have in mind and we&rsquo;ll talk through scope, budget, and next steps.
     </p>
     <div className="mt-10">
-      <CTAButton href="#estimate" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
+      <CTAButton href="#estimate">
         Request a Project Estimate
       </CTAButton>
     </div>

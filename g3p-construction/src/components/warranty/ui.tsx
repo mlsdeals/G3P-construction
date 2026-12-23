@@ -4,13 +4,10 @@ import { siteConfig } from "@/lib/site-config";
 
 // Shared pieces for the Legacy Warranty portal and team admin.
 
-export const labelClass = "block text-xs font-medium tracking-[0.1em] uppercase text-ink-600 mb-2";
-export const inputClass =
-  "w-full min-w-0 border border-ink-200 bg-paper-50 px-4 py-3 text-sm text-ink-950 focus:border-gold-500 outline-none";
-export const buttonClass =
-  "inline-flex items-center justify-center px-7 py-3.5 bg-ink-950 text-paper-50 text-[13px] font-medium tracking-[0.14em] uppercase hover:bg-gold-700 transition-colors disabled:opacity-60";
-export const quietButtonClass =
-  "border border-ink-200 px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase text-ink-700 hover:border-gold-600 hover:text-gold-700 transition-colors";
+export const labelClass = "label mb-2 block";
+export const inputClass = "field";
+export const buttonClass = "btn btn-gold min-h-[56px]";
+export const quietButtonClass = "btn btn-quiet";
 
 export function Field({
   id,
@@ -22,7 +19,7 @@ export function Field({
   return (
     <div className={className}>
       <label htmlFor={id} className={labelClass}>
-        {label} {required && <span className="text-gold-700">*</span>}
+        {label} {required && <span className="text-gold">*</span>}
       </label>
       <input id={id} name={id} required={required} className={inputClass} {...input} />
     </div>
@@ -36,8 +33,8 @@ export function Notice({ error, success }: { error: string; success?: string }) 
   return (
     <p
       role={error ? "alert" : "status"}
-      className={`border px-5 py-4 text-sm ${
-        error ? "border-red-700 bg-red-50 text-red-800" : "border-gold-500 bg-gold-100 text-ink-950"
+      className={`rounded-xl border px-5 py-4 leading-relaxed ${
+        error ? "border-danger/50 bg-danger/10 text-danger" : "border-gold/50 bg-gold/10 text-gold-light"
       }`}
     >
       {message}
@@ -47,33 +44,33 @@ export function Notice({ error, success }: { error: string; success?: string }) 
 
 export function Unavailable() {
   return (
-    <section className="max-w-container mx-auto px-6 lg:px-10 py-24 text-center">
-      <h1 className="font-display text-3xl text-ink-950">Legacy Warranty</h1>
-      <p role="alert" className="mt-5 text-ink-700">{UNAVAILABLE_MESSAGE}</p>
+    <section className="shell py-24 text-center sm:py-32">
+      <h1 className="text-4xl sm:text-6xl">Legacy Warranty</h1>
+      <p role="alert" className="mt-5 text-lg leading-relaxed text-silver">{UNAVAILABLE_MESSAGE}</p>
       <a href={siteConfig.phoneHref} className={`${buttonClass} mt-8`}>Call {siteConfig.phone}</a>
     </section>
   );
 }
 
-export function Detail({ label, children }: { label: string; children: ReactNode }) {
+export function Detail({ label, className = "", children }: { label: string; className?: string; children: ReactNode }) {
   return (
-    <div className="min-w-0">
-      <dt className="text-xs font-medium tracking-[0.1em] uppercase text-ink-400">{label}</dt>
-      <dd className="mt-1 break-words text-sm text-ink-950">{children}</dd>
+    <div className={`min-w-0 ${className}`}>
+      <dt className="label">{label}</dt>
+      <dd className="mt-1.5 break-words text-base leading-snug text-chrome">{children}</dd>
     </div>
   );
 }
 
 export function StatusBadge({ status }: { status: ClaimStatus }) {
   const styles: Record<ClaimStatus, string> = {
-    SUBMITTED: "border-ink-200 text-ink-700",
-    REVIEWING: "border-gold-500 text-gold-800",
-    SCHEDULED: "border-gold-500 bg-gold-100 text-gold-800",
-    COMPLETED: "border-ink-950 bg-ink-950 text-paper-50",
-    DENIED: "border-red-700 text-red-800",
+    SUBMITTED: "border-chrome/30 text-chrome",
+    REVIEWING: "border-gold/60 text-gold-light",
+    SCHEDULED: "border-gold bg-gold/15 text-gold-light",
+    COMPLETED: "border-gold bg-gold text-obsidian",
+    DENIED: "border-danger/60 text-danger",
   };
   return (
-    <span className={`shrink-0 border px-2.5 py-1 text-[11px] font-medium tracking-[0.1em] uppercase ${styles[status]}`}>
+    <span className={`shrink-0 rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] ${styles[status]}`}>
       {STATUS_LABELS[status]}
     </span>
   );
@@ -82,12 +79,12 @@ export function StatusBadge({ status }: { status: ClaimStatus }) {
 export function CreditMeter({ cap, used, remaining }: { cap: number; used: number; remaining: number }) {
   const percent = cap > 0 ? Math.min(100, (remaining / cap) * 100) : 0;
   return (
-    <section aria-labelledby="credit-balance" className="bg-ink-950 text-paper-50 p-7 sm:p-10">
-      <h2 id="credit-balance" className="text-xs font-medium tracking-[0.2em] uppercase text-gold-400">
+    <section aria-labelledby="credit-balance" className="panel panel-gold overflow-hidden p-6 sm:p-10">
+      <h2 id="credit-balance" className="eyebrow">
         Credit Balance
       </h2>
-      <p className="mt-4 font-display text-5xl sm:text-6xl">{formatCents(remaining)}</p>
-      <p className="mt-2 text-sm text-ink-200">Credits remaining</p>
+      <p className="text-gold-metal mt-5 text-[clamp(2.75rem,13.5vw,5rem)] font-bold leading-none tracking-display">{formatCents(remaining)}</p>
+      <p className="mt-3 text-silver">Credits remaining</p>
       <div
         role="progressbar"
         aria-label="Credits remaining"
@@ -95,21 +92,21 @@ export function CreditMeter({ cap, used, remaining }: { cap: number; used: numbe
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}
         aria-valuetext={`${formatCents(remaining)} of ${formatCents(cap)} remaining`}
-        className="mt-7 h-3 bg-ink-700"
+        className="mt-7 h-2.5 overflow-hidden rounded-full bg-chrome/10"
       >
-        <div className="h-full bg-gold-500" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light" style={{ width: `${percent}%` }} />
       </div>
-      <dl className="mt-6 grid grid-cols-2 gap-6 text-sm">
+      <dl className="mt-6 grid grid-cols-2 gap-6">
         <div>
-          <dt className="text-ink-200">Total credits</dt>
-          <dd className="mt-1 text-lg">{formatCents(cap)}</dd>
+          <dt className="label">Total credits</dt>
+          <dd className="mt-1.5 font-mono text-lg text-chrome">{formatCents(cap)}</dd>
         </div>
         <div>
-          <dt className="text-ink-200">Credits used</dt>
-          <dd className="mt-1 text-lg">{formatCents(used)}</dd>
+          <dt className="label">Credits used</dt>
+          <dd className="mt-1.5 font-mono text-lg text-chrome">{formatCents(used)}</dd>
         </div>
       </dl>
-      <p className="mt-7 border-t border-ink-700 pt-5 text-sm leading-relaxed text-ink-200">
+      <p className="mt-7 border-t border-chrome/[0.14] pt-5 text-sm leading-relaxed text-muted">
         Every repair visit deducts ${LABOR_RATE_DOLLARS}/hour labor plus actual materials cost. Unused credits
         expire at the end of the 6-month term and have no cash value.
       </p>
@@ -125,10 +122,10 @@ export function PhotoThumbs({ photos }: { photos: { id: string; filename: string
         const href = `/api/legacy-warranty/photos/${photo.id}`;
         return (
           <li key={photo.id}>
-            <a href={href} target="_blank" rel="noopener" className="block h-24 w-24 overflow-hidden border border-ink-200 bg-paper-100 hover:border-gold-600">
+            <a href={href} target="_blank" rel="noopener" className="block h-24 w-24 overflow-hidden rounded-xl border border-chrome/20 bg-obsidian transition-colors hover:border-gold">
               {photo.mimeType === "image/heic" ? (
                 // Most browsers cannot display HEIC, so link to the file instead.
-                <span className="flex h-full items-center justify-center p-2 text-center text-xs text-ink-600">
+                <span className="flex h-full items-center justify-center p-2 text-center text-xs text-silver">
                   Open HEIC photo
                 </span>
               ) : (

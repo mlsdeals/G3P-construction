@@ -71,7 +71,7 @@ export default function TermsPage() {
       <LegalSection title="Privacy">
         <p>
           Our{" "}
-          <Link href="/privacy" className="text-gold-700 hover:text-gold-600">
+          <Link href="/privacy" className="link">
             Privacy Policy
           </Link>{" "}
           explains how we handle information submitted through this website.

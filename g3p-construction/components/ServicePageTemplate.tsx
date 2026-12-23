@@ -45,22 +45,22 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
       />
 
       {/* HERO */}
-      <section className="bg-ink-950 text-paper-50 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10">
-          <nav className="text-xs text-ink-400 mb-6">
-            <Link href="/" className="hover:text-gold-400">Home</Link>
+      <section className="border-b border-chrome/[0.14] py-20">
+        <div className="shell">
+          <nav className="label mb-4 flex flex-wrap items-center">
+            <Link href="/" className="tap">Home</Link>
             <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-gold-400">Services</Link>
+            <Link href="/services" className="tap">Services</Link>
             <span className="mx-2">/</span>
-            <span className="text-ink-200">{service.name}</span>
+            <span className="text-silver">{service.name}</span>
           </nav>
-          <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">
+          <p className="eyebrow mb-5">
             Las Vegas Valley
           </p>
           <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">{service.name} in Las Vegas</h1>
-          <p className="mt-6 max-w-xl text-ink-200 leading-relaxed">{service.intro}</p>
+          <p className="mt-6 max-w-xl text-silver leading-relaxed">{service.intro}</p>
           <div className="mt-9">
-            <CTAButton href="/contact" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
+            <CTAButton href="/contact">
               Request a Project Estimate
             </CTAButton>
           </div>
@@ -68,13 +68,13 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
       </section>
 
       {/* SCOPE */}
-      <section className="max-w-container mx-auto px-6 lg:px-10 py-20 grid lg:grid-cols-2 gap-14">
+      <section className="shell py-20 grid lg:grid-cols-2 gap-14">
         <div>
           <SectionHeading eyebrow="Scope" title="What's included" />
           <ul className="mt-8 space-y-4">
             {service.scope.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-700">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-600" />
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-silver">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold" />
                 {item}
               </li>
             ))}
@@ -84,8 +84,8 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
           <SectionHeading eyebrow="The G3P Approach" title="How we run the work" />
           <ul className="mt-8 space-y-4">
             {service.approach.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-700">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-600" />
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-silver">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold" />
                 {item}
               </li>
             ))}
@@ -95,8 +95,8 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
 
       {/* RELEVANT PROJECTS */}
       {relatedProjects.length > 0 && (
-        <section className="bg-paper-100 py-20">
-          <div className="max-w-container mx-auto px-6 lg:px-10">
+        <section className="border-y border-chrome/[0.14] bg-carbon/70 py-20">
+          <div className="shell">
             <SectionHeading eyebrow="Our Work" title={`${service.shortName} projects`} />
             <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {relatedProjects.map((p) => (
@@ -108,7 +108,7 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
       )}
 
       {/* SERVICE AREA */}
-      <section className="max-w-container mx-auto px-6 lg:px-10 py-20">
+      <section className="shell py-20">
         <SectionHeading
           eyebrow="Service Area"
           title={`${service.shortName} across the Las Vegas Valley`}
@@ -117,14 +117,14 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
       </section>
 
       {/* FAQ */}
-      <section className="bg-paper-100 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10 max-w-3xl">
+      <section className="border-y border-chrome/[0.14] bg-carbon/70 py-20">
+        <div className="shell max-w-3xl">
           <SectionHeading eyebrow="FAQ" title="Common questions" />
-          <div className="mt-10 divide-y divide-ink-200">
+          <div className="mt-10 divide-y divide-chrome/[0.14]">
             {service.faqs.map((faq) => (
               <div key={faq.q} className="py-6">
-                <h3 className="font-display text-lg text-ink-950">{faq.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">{faq.a}</p>
+                <h3 className="font-display text-lg text-chrome">{faq.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-silver">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -132,35 +132,35 @@ export default function ServicePageTemplate({ slug }: { slug: string }) {
       </section>
 
       {/* RELATED SERVICES */}
-      <section className="max-w-container mx-auto px-6 lg:px-10 py-20">
+      <section className="shell py-20">
         <SectionHeading eyebrow="Related Services" title="More ways we can help" />
         <div className="mt-10 grid sm:grid-cols-2 gap-5">
           {related.map((s) => (
             <Link
               key={s.slug}
               href={`/services/${s.slug}`}
-              className="border border-ink-100 p-7 hover:border-gold-500 transition-colors group"
+              className="border border-chrome/[0.14] p-7 hover:border-gold transition-colors group"
             >
-              <h3 className="font-display text-lg text-ink-950 group-hover:text-gold-700">{s.name}</h3>
-              <p className="mt-2 text-sm text-ink-600">{s.summary}</p>
+              <h3 className="font-display text-lg text-chrome group-hover:text-gold-light">{s.name}</h3>
+              <p className="mt-2 text-sm text-silver">{s.summary}</p>
             </Link>
           ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-ink-950 text-paper-50 py-20 text-center">
-        <div className="max-w-container mx-auto px-6 lg:px-10">
+      <section className="border-b border-chrome/[0.14] py-20 text-center">
+        <div className="shell">
           <h2 className="font-display text-3xl sm:text-4xl max-w-xl mx-auto">
             Ready to talk through your project?
           </h2>
-          <p className="mt-5 text-ink-200 max-w-md mx-auto">
+          <p className="mt-5 text-silver max-w-md mx-auto">
             Send us the details or call{" "}
-            <a href={siteConfig.phoneHref} className="text-gold-300 hover:text-gold-400">{siteConfig.phone}</a>.
+            <a href={siteConfig.phoneHref} className="link">{siteConfig.phone}</a>.
             We&rsquo;re available {siteConfig.hours}.
           </p>
           <div className="mt-8">
-            <CTAButton href="/contact" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
+            <CTAButton href="/contact">
               Request a Project Estimate
             </CTAButton>
           </div>

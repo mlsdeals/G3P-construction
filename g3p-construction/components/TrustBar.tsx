@@ -11,13 +11,13 @@ const items = [
 
 export default function TrustBar() {
   return (
-    <div className="border-y border-ink-100 bg-paper-100">
-      <div className="max-w-container mx-auto px-6 lg:px-10 py-5">
+    <div className="border-y border-chrome/[0.14] border-y border-chrome/[0.14] bg-carbon/70">
+      <div className="shell py-5">
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
           {items.map((item) => (
             <span
               key={item}
-              className="text-[12px] font-medium tracking-[0.14em] uppercase text-ink-600"
+              className="text-[12px] font-medium tracking-[0.14em] uppercase text-silver"
             >
               {item}
             </span>

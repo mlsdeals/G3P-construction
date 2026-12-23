@@ -13,7 +13,7 @@
 - [x] JSON-LD structured data: `GeneralContractor`/`LocalBusiness`, `Organization`, `WebSite` sitewide; `BreadcrumbList` on service/project pages; `FAQPage` on service pages; `Article` on blog posts
 - [x] Custom 404 page with navigation back into the site (`src/app/not-found.tsx`)
 - [x] Mobile-responsive layout (Tailwind, tested down to 375px width)
-- [x] No render-blocking external font requests — fonts self-hosted via Fontsource (also avoids a Google Fonts dependency at build time)
+- [x] No render-blocking external font requests — fonts self-hosted via `next/font` (downloaded from Google Fonts at build time)
 - [x] Images use `next/image` where applicable (logo/icons); `next.config.mjs` enables AVIF/WebP
 - [x] Security headers (`X-Content-Type-Options`, `Referrer-Policy`) in `next.config.mjs`
 - [x] `noindex` on legal pages that shouldn't rank (`/privacy`, `/terms`)

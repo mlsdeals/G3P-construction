@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Arrow from "@/components/Arrow";
 import CTAButton from "@/components/CTAButton";
-import { ProjectArt } from "@/components/ProjectCard";
+import CTABand from "@/components/CTABand";
+import PageHero from "@/components/PageHero";
+import ProjectArt from "@/components/ProjectArt";
 import SectionHeading from "@/components/SectionHeading";
-import { getProjectBySlug, projects } from "@/lib/projects-data";
+import { getProjectBySlug, projectNumber, projects } from "@/lib/projects-data";
 import { getServiceBySlug } from "@/lib/services-data";
 import { siteConfig } from "@/lib/site-config";
 
@@ -28,6 +31,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
   const service = getServiceBySlug(project.serviceSlug);
 
+  const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -45,93 +50,89 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <section className="bg-ink-950 text-paper-50 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10">
-          <nav className="text-xs text-ink-400 mb-6">
-            <Link href="/" className="hover:text-gold-400">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/projects" className="hover:text-gold-400">Projects</Link>
-          </nav>
-          <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-400 mb-5">
-            {project.projectType}
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl max-w-2xl">{project.address}</h1>
-          <p className="mt-3 text-ink-300">{project.city}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={`${projectNumber(project)} · ${project.projectType}`}
+        title={project.address}
+        description={project.city}
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/projects", label: "Projects" },
+        ]}
+      />
 
-      <section className="max-w-container mx-auto px-6 lg:px-10 py-20">
-        <div className="aspect-[16/7] bg-ink-900 overflow-hidden border border-ink-100">
-          <ProjectArt />
-        </div>
+      <section className="shell py-10 sm:py-16">
+        <figure className="panel panel-gold overflow-hidden p-2 sm:p-3">
+          <div className="aspect-square overflow-hidden rounded-[13px] sm:aspect-[16/9] lg:aspect-[21/10]">
+            <ProjectArt slug={project.slug} />
+          </div>
+          <figcaption className="label px-3 py-3">Illustration, not a photograph</figcaption>
+        </figure>
 
-        <div className="mt-14 grid lg:grid-cols-3 gap-14">
-          <div className="lg:col-span-2">
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[1.7fr_1fr] lg:gap-20">
+          <div>
             <SectionHeading eyebrow="Project Overview" title="A clear plan, carried through." />
-            <p className="mt-6 text-ink-600 leading-relaxed">{project.summary}</p>
-            <p className="mt-4 text-ink-600 leading-relaxed">{project.detail}</p>
+            <p className="mt-7 text-xl leading-relaxed text-ivory">{project.summary}</p>
+            <p className="mt-5 text-[17px] leading-relaxed text-silver">{project.detail}</p>
 
             {service && (
               <>
-                <h3 className="mt-10 font-display text-xl text-ink-950">
-                  How we approach {service.shortName.toLowerCase()}
-                </h3>
-                <ul className="mt-5 space-y-4">
-                  {service.approach.map((item) => (
-                    <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-700">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-600" />
+                <h3 className="mt-12 text-2xl">How we approach {service.shortName.toLowerCase()}</h3>
+                <ol className="mt-5">
+                  {service.approach.map((item, i) => (
+                    <li key={item} className="flex gap-5 border-t border-chrome/[0.14] py-5 text-[17px] leading-relaxed text-silver">
+                      <span className="pt-1 font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
                       {item}
                     </li>
                   ))}
-                </ul>
+                </ol>
               </>
             )}
           </div>
-          <div>
-            <div className="border border-ink-100 p-7">
-              <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">
-                Project Type
-              </h3>
-              <p className="mt-2 text-ink-950">{project.projectType}</p>
 
-              <h3 className="mt-6 text-xs font-medium tracking-[0.2em] uppercase text-ink-400">
-                Location
-              </h3>
-              <p className="mt-2 text-ink-950">{project.city}</p>
-
-              {service && (
-                <>
-                  <h3 className="mt-6 text-xs font-medium tracking-[0.2em] uppercase text-ink-400">
-                    Related Service
-                  </h3>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="mt-2 inline-block text-gold-700 hover:text-gold-600"
-                  >
-                    {service.name} →
-                  </Link>
-                </>
-              )}
-
-              <div className="mt-8">
-                <CTAButton href="/contact" className="w-full">
-                  Request an Estimate
-                </CTAButton>
+          <aside className="panel panel-gold self-start p-6 sm:p-8 lg:sticky lg:top-28">
+            <dl className="space-y-6 text-lg text-chrome">
+              <div>
+                <dt className="label">Project Type</dt>
+                <dd className="mt-1.5">{project.projectType}</dd>
               </div>
-            </div>
-          </div>
+              <div>
+                <dt className="label">Location</dt>
+                <dd className="mt-1.5">{project.city}</dd>
+              </div>
+              {service && (
+                <div>
+                  <dt className="label">Related Service</dt>
+                  <dd>
+                    <Link href={`/services/${service.slug}`} className="tap gap-2 text-gold-light">
+                      {service.name} <Arrow />
+                    </Link>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <CTAButton href="/#estimate" className="mt-7 w-full">Request Estimate</CTAButton>
+          </aside>
         </div>
       </section>
 
-      <section className="bg-paper-100 py-20">
-        <div className="max-w-container mx-auto px-6 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <SectionHeading
-            title="Planning something similar?"
-            description="Tell us about your property and your goals. We'll talk through scope, budget, and next steps."
-          />
-          <CTAButton href="/contact">Request a Project Estimate</CTAButton>
-        </div>
-      </section>
+      <div className="rule" />
+      <nav aria-label="Next project" className="shell">
+        <Link href={`/projects/${next.slug}`} className="group flex min-h-[132px] items-center justify-between gap-6 py-8">
+          <span className="min-w-0">
+            <span className="label block">Next · {projectNumber(next)}</span>
+            <span className="mt-2 block text-3xl font-bold uppercase leading-none tracking-display text-chrome transition-colors group-hover:text-gold-light sm:text-5xl">
+              {next.address}
+            </span>
+          </span>
+          <Arrow className="text-gold transition-transform duration-300 group-hover:translate-x-1.5" />
+        </Link>
+      </nav>
+      <div className="rule mb-14 sm:mb-20" />
+
+      <CTABand
+        title="Planning something similar?"
+        description="Tell us about your property and your goals. We'll talk through scope, budget, and next steps."
+      />
     </>
   );
 }

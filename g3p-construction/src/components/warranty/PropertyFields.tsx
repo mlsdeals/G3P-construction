@@ -36,7 +36,7 @@ export default function PropertyFields({ idPrefix, values }: { idPrefix: string;
       {fields.map(({ name, label, value, ...input }) => (
         <div key={name}>
           <label htmlFor={`${idPrefix}-${name}`} className={labelClass}>
-            {label} {input.required && <span className="text-gold-700">*</span>}
+            {label} {input.required && <span className="text-gold">*</span>}
           </label>
           <input id={`${idPrefix}-${name}`} name={name} defaultValue={value ?? ""} className={inputClass} {...input} />
         </div>

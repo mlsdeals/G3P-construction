@@ -1,98 +1,114 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import Arrow from "./Arrow";
+import Logo from "./Logo";
+import { navLinks } from "./NavLinks";
+import TrackedLink from "./TrackedLink";
 
-const navLinks = [
-  { href: "/projects", label: "Projects" },
-  { href: "/legacy-warranty", label: "Legacy Warranty" },
-];
+const circle = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-chrome/[0.28] bg-carbon text-chrome";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const close = () => setOpen(false);
 
-  // The header this button lives in uses backdrop-blur, which (like
-  // `filter`) creates a containing block for `position: fixed` descendants
-  // — so a fixed overlay nested inside it gets clipped to the header's own
-  // box instead of the viewport. Render the overlay through a portal to
-  // `document.body` so it's always fixed relative to the viewport.
-  useEffect(() => setMounted(true), []);
-
-  // Lock background scroll while the menu is open.
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const button = trigger.current;
+
+    // <html> is the page's scroll container (see globals.css), so lock it there.
+    document.documentElement.style.overflow = "hidden";
+    dialog.current?.querySelector("button")?.focus();
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab" || !dialog.current) return;
+      // Keep keyboard focus inside the menu.
+      const items = dialog.current.querySelectorAll<HTMLElement>("a, button");
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement === edge) {
+        e.preventDefault();
+        (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+      }
+    }
+    // Rotating to a desktop width hides the menu, so release the scroll lock too.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", close);
     return () => {
-      document.body.style.overflow = prev;
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", close);
+      button?.focus({ preventScroll: true });
     };
   }, [open]);
 
   return (
-    <div className="lg:hidden">
-      <button
-        type="button"
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className="p-2 -mr-2 text-ink-950"
-      >
-        {open ? (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        ) : (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        )}
+    <>
+      <button ref={trigger} type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className={circle}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
 
-      {mounted && open &&
+      {/* The header's backdrop blur would trap a fixed child inside the header
+          box, so the drawer renders into <body>. */}
+      {open &&
         createPortal(
-          <div className="fixed inset-x-0 top-20 bottom-0 z-[100] bg-ink-950 overflow-y-auto">
-            <nav className="flex flex-col px-6 pt-6">
+          <div
+            ref={dialog}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="fade fixed inset-0 z-[100] flex flex-col overflow-y-auto overscroll-contain bg-obsidian/90 backdrop-blur-2xl lg:hidden"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_50%_at_100%_0%,rgba(200,165,106,0.2),transparent)]" />
+            <div className="shell relative flex h-16 shrink-0 items-center justify-between border-b border-white/15">
+              <Link href="/" onClick={close} className="flex min-h-[44px] items-center">
+                <Logo className="h-[26px] w-auto" />
+              </Link>
+              <button type="button" aria-label="Close menu" onClick={close} className={circle}>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <nav aria-label="Mobile" className="shell relative pt-6">
               {navLinks.map((link, i) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-baseline gap-4 py-5 border-b border-ink-800"
+                  onClick={close}
+                  className="rise flex min-h-[104px] items-center gap-5 border-b border-chrome/[0.14] active:text-gold-light"
+                  style={{ "--i": i + 1 } as React.CSSProperties}
                 >
-                  <span className="text-xs font-medium tracking-[0.1em] text-gold-400">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-display text-3xl text-paper-50 group-active:text-gold-300">
+                  <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="flex-1 text-[2.5rem] font-bold uppercase leading-[0.95] tracking-display text-chrome">
                     {link.label}
                   </span>
+                  <Arrow className="text-gold" />
                 </Link>
               ))}
             </nav>
 
-            <div className="px-6 pt-8 pb-10">
-              <Link
-                href="/#estimate"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-center bg-gold-600 text-ink-950 px-7 py-4 text-[13px] font-medium tracking-[0.14em] uppercase"
-              >
-                Request a Project Estimate
-              </Link>
-              <a
-                href={siteConfig.phoneHref}
-                className="mt-6 block text-center text-sm font-medium tracking-[0.06em] text-ink-200"
-              >
+            <div className="shell rise relative mt-auto space-y-3 pb-10 pt-10" style={{ "--i": 4 } as React.CSSProperties}>
+              <TrackedLink href={siteConfig.phoneHref} event="phone_click" className="btn btn-outline min-h-[60px] w-full font-mono">
                 {siteConfig.phone}
-              </a>
-              <p className="mt-2 text-center text-xs tracking-[0.1em] uppercase text-ink-500">
-                Las Vegas Construction &amp; Renovation
-              </p>
+              </TrackedLink>
+              <Link href="/#estimate" onClick={close} className="btn btn-gold min-h-[60px] w-full text-lg">
+                Request Estimate <Arrow />
+              </Link>
+              <p className="label pt-4 text-center">{siteConfig.hoursShort}</p>
             </div>
           </div>,
           document.body
         )}
-    </div>
+    </>
   );
 }

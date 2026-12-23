@@ -11,14 +11,14 @@ const steps = [
 
 export default function ProcessSteps() {
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ink-100">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-chrome/[0.14]">
       {steps.map((step) => (
-        <div key={step.num} className="bg-paper-50 p-7">
-          <span className="font-display text-3xl text-gold-600">{step.num}</span>
-          <h3 className="mt-3 text-sm font-medium tracking-[0.14em] uppercase text-ink-950">
+        <div key={step.num} className="bg-carbon p-7">
+          <span className="font-display text-3xl text-gold">{step.num}</span>
+          <h3 className="mt-3 text-sm font-medium tracking-[0.14em] uppercase text-chrome">
             {step.title}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-ink-600">{step.desc}</p>
+          <p className="mt-3 text-sm leading-relaxed text-silver">{step.desc}</p>
         </div>
       ))}
     </div>

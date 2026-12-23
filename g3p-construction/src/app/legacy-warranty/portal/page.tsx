@@ -49,11 +49,11 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
   const credit = creditSummary(property.creditCap, property.claims);
 
   return (
-    <div className="max-w-container mx-auto px-6 lg:px-10 py-12 sm:py-16 space-y-14">
+    <div className="shell space-y-14 py-9 sm:space-y-20 sm:py-16">
       <header className="flex flex-wrap items-start justify-between gap-6">
         <div className="min-w-0">
-          <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-700">Legacy Warranty</p>
-          <h1 className="mt-3 break-words font-display text-3xl sm:text-4xl text-ink-950">{property.address}</h1>
+          <p className="eyebrow">Legacy Warranty</p>
+          <h1 className="mt-4 break-words text-[2.1rem] leading-none sm:text-6xl">{property.address}</h1>
         </div>
         <form action="/api/legacy-warranty/logout" method="post">
           <button type="submit" className={quietButtonClass}>Log Out</button>
@@ -62,8 +62,8 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
 
       <Notice error={param(searchParams, "error")} success={param(searchParams, "success")} />
 
-      <div className="grid lg:grid-cols-2 gap-8">
-        <dl className="grid sm:grid-cols-2 content-start gap-7 border border-ink-100 p-7 sm:p-10">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <dl className="panel order-last grid content-start gap-6 p-6 sm:grid-cols-2 sm:gap-8 sm:p-10 lg:order-first">
           <Detail label="Property Address">{property.address}</Detail>
           <Detail label="Buyer Name">{property.buyerName}</Detail>
           <Detail label="Close of Escrow Date">{formatDate(property.closeOfEscrow)}</Detail>
@@ -82,18 +82,18 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
       </div>
 
       <section id="submit-claim" className="scroll-mt-28">
-        <h2 className="font-display text-2xl sm:text-3xl text-ink-950">Submit a Warranty Claim</h2>
+        <h2 className="text-[2rem] leading-none sm:text-5xl">Submit a Warranty Claim</h2>
         {term.state === "active" ? (
           <>
             {credit.remaining === 0 && (
-              <p className="mt-4 text-sm text-ink-700">
+              <p className="mt-4 leading-relaxed text-silver">
                 The full credit balance for this property has been used, so warranty obligations are fulfilled.
               </p>
             )}
             <ClaimForm />
           </>
         ) : (
-          <p className="mt-4 border border-ink-200 bg-paper-100 p-6 text-sm leading-relaxed text-ink-700">
+          <p className="panel mt-6 p-6 leading-relaxed text-silver">
             {term.state === "expired"
               ? `The 6-month warranty term ended on ${formatDate(term.expires)}, so new claims can no longer be submitted. Your claim history remains available below.`
               : `The warranty term begins at Close of Escrow on ${formatDate(property.closeOfEscrow)}. Claims can be submitted from that date.`}
@@ -102,26 +102,26 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
       </section>
 
       <section id="claims" className="scroll-mt-28">
-        <h2 className="font-display text-2xl sm:text-3xl text-ink-950">Claim &amp; Credit Ledger</h2>
+        <h2 className="text-[2rem] leading-none sm:text-5xl">Claim &amp; Credit Ledger</h2>
         {property.claims.length === 0 ? (
-          <p className="mt-4 text-sm text-ink-600">No claims have been submitted.</p>
+          <p className="mt-4 text-silver">No claims have been submitted.</p>
         ) : (
-          <ul className="mt-8 space-y-6">
+          <ul className="mt-7 space-y-4">
             {property.claims.map((claim) => {
               const hours = toHundredths(claim.laborHours);
               return (
-                <li key={claim.id} className="border border-ink-100 p-6 sm:p-8">
+                <li key={claim.id} className="panel p-5 sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <h3 className="min-w-0 break-words font-display text-xl text-ink-950">{claim.title}</h3>
+                    <h3 className="min-w-0 break-words text-2xl leading-tight">{claim.title}</h3>
                     <StatusBadge status={claim.status} />
                   </div>
-                  <p className="mt-2 text-xs text-ink-600">
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
                     Submitted {formatTimestamp(claim.createdAt)} · Discovered {formatDate(claim.dateDiscovered)}
                     {[claim.category, claim.location].filter(Boolean).map((part) => ` · ${part}`)}
                   </p>
-                  <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700">{claim.description}</p>
+                  <p className="mt-4 whitespace-pre-wrap break-words leading-relaxed text-silver">{claim.description}</p>
                   <PhotoThumbs photos={claim.photos} />
-                  <dl className="mt-6 grid sm:grid-cols-3 gap-5 border-t border-ink-100 pt-5">
+                  <dl className="mt-6 grid sm:grid-cols-3 gap-5 border-t border-chrome/[0.14] pt-5">
                     <Detail label="Labor">
                       {claim.laborHours
                         ? `${Number(fromHundredths(hours))} hr × $${LABOR_RATE_DOLLARS}/hr = ${formatCents(laborCents(hours))}`
@@ -131,13 +131,13 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
                       {claim.materialsCost ? formatCents(toHundredths(claim.materialsCost)) : "—"}
                     </Detail>
                     <Detail label="Total Credit Deducted">
-                      <strong>{formatCents(toHundredths(claim.creditDeducted))}</strong>
+                      <strong className="text-lg text-gold-light">{formatCents(toHundredths(claim.creditDeducted))}</strong>
                     </Detail>
                   </dl>
                   {claim.teamNotes && (
-                    <div className="mt-5 bg-paper-100 p-5">
-                      <p className="text-xs font-medium tracking-[0.1em] uppercase text-ink-600">Team Notes</p>
-                      <p className="mt-2 whitespace-pre-wrap break-words text-sm text-ink-700">{claim.teamNotes}</p>
+                    <div className="mt-5 rounded-xl border border-gold/30 bg-gold/[0.07] p-5">
+                      <p className="label">Team Notes</p>
+                      <p className="mt-2 whitespace-pre-wrap break-words leading-relaxed text-ivory">{claim.teamNotes}</p>
                     </div>
                   )}
                 </li>

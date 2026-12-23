@@ -11,16 +11,16 @@ export default function ClaimForm() {
       action="/api/legacy-warranty/claims"
       method="post"
       encType="multipart/form-data"
-      className="mt-8 space-y-6 border border-ink-100 p-6 sm:p-10"
+      className="panel mt-7 space-y-5 p-5 sm:p-10"
     >
       <Field id="title" label="Issue Title" required maxLength={150} />
       <div>
         <label htmlFor="description" className={labelClass}>
-          Description <span className="text-gold-700">*</span>
+          Description <span className="text-gold">*</span>
         </label>
         <textarea id="description" name="description" required maxLength={4000} rows={5} className={inputClass} />
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div>
           <label htmlFor="category" className={labelClass}>Category</label>
           <select id="category" name="category" defaultValue="" className={inputClass}>
@@ -52,8 +52,8 @@ export default function ClaimForm() {
 
 function Check({ name, children }: { name: string; children: React.ReactNode }) {
   return (
-    <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-700">
-      <input type="checkbox" name={name} value="yes" required className="mt-1 h-4 w-4 shrink-0 accent-gold-700" />
+    <label className="flex min-h-[44px] cursor-pointer items-start gap-4 rounded-xl border border-chrome/[0.14] bg-obsidian/50 p-4 text-[15px] leading-relaxed text-silver transition-colors has-[:checked]:border-gold/60">
+      <input type="checkbox" name={name} value="yes" required className="mt-0.5 h-6 w-6 shrink-0 accent-gold" />
       <span>{children}</span>
     </label>
   );

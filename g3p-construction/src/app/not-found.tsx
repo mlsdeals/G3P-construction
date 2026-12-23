@@ -1,24 +1,19 @@
-import Link from "next/link";
 import CTAButton from "@/components/CTAButton";
 
 export default function NotFound() {
   return (
-    <section className="max-w-container mx-auto px-6 lg:px-10 py-32 text-center">
-      <p className="text-xs font-medium tracking-[0.28em] uppercase text-gold-700 mb-5">404</p>
-      <h1 className="font-display text-4xl sm:text-5xl text-ink-950">Page not found.</h1>
-      <p className="mt-5 text-ink-600 max-w-md mx-auto">
+    <section className="shell flex min-h-[calc(100svh-64px)] flex-col items-center justify-center py-20 text-center">
+      <p aria-hidden="true" className="rise text-gold-metal text-[clamp(8rem,44vw,22rem)] font-bold leading-[0.8] tracking-[-0.06em]">
+        404
+      </p>
+      <h1 className="rise mt-8 text-4xl leading-none sm:text-6xl">Page not found.</h1>
+      <p className="mt-5 max-w-md text-lg leading-relaxed text-silver">
         The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.
       </p>
-      <div className="mt-10 flex flex-wrap justify-center gap-4">
+      <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:flex-row">
         <CTAButton href="/">Back to Home</CTAButton>
-        <CTAButton href="/contact" variant="secondary">Contact Us</CTAButton>
+        <CTAButton href="/projects" variant="secondary">Explore Projects</CTAButton>
       </div>
-      <p className="mt-10 text-sm text-ink-400">
-        Planning a project?{" "}
-        <Link href="/services" className="text-gold-700 hover:text-gold-600">Browse services</Link>{" "}
-        or{" "}
-        <Link href="/projects" className="text-gold-700 hover:text-gold-600">view our projects</Link>.
-      </p>
     </section>
   );
 }

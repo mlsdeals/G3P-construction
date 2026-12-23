@@ -118,3 +118,8 @@ export const projects: Project[] = [
 export function getProjectBySlug(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
+
+/** Position in the portfolio as a two-digit index: "01", "02", ... */
+export function projectNumber(project: Project) {
+  return String(projects.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0");
+}

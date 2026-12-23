@@ -35,7 +35,7 @@ export default function PhotoInput({ id, className }: { id: string; className: s
         onChange={(e) => check(e.currentTarget)}
         className={className}
       />
-      <p id={`${id}-help`} aria-live="polite" className={`mt-2 text-xs ${problem ? "text-red-700" : "text-ink-600"}`}>
+      <p id={`${id}-help`} aria-live="polite" className={`mt-2 text-sm ${problem ? "text-danger" : "text-muted"}`}>
         {problem || `Up to ${MAX_PHOTOS} photos. JPG, PNG, WEBP, or HEIC, 5 MB each.`}
       </p>
     </>

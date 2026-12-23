@@ -20,8 +20,9 @@ is the single checklist of real business info still needed before launch.
   Prisma's [Neon serverless driver adapter](https://www.prisma.io/docs/orm/overview/databases/neon)
   (no native binary query engine to deploy — this keeps builds fast and
   reliable on platforms like Railway)
-- **Fonts:** Self-hosted via [Fontsource](https://fontsource.org) (Inter +
-  Fraunces) — no runtime dependency on Google Fonts
+- **Fonts:** Space Grotesk + Space Mono via `next/font/google` — downloaded at
+  build time and self-hosted, so the build needs access to Google Fonts but
+  visitors never do
 - **Hosting:** [Railway](https://railway.app)
 - **Source control:** GitHub
 

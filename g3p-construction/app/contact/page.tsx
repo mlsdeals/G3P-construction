@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="max-w-container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+    <section className="shell py-20 lg:py-28">
       <div className="grid lg:grid-cols-5 gap-16">
         <div className="lg:col-span-2">
           <SectionHeading
@@ -25,25 +25,25 @@ export default function ContactPage() {
 
           <div className="mt-10 space-y-6">
             <div>
-              <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">Phone</h3>
+              <h3 className="label">Phone</h3>
               <TrackedLink
                 href={siteConfig.phoneHref}
                 event="phone_click"
-                className="mt-1 block text-lg text-ink-950 hover:text-gold-700"
+                className="tap text-lg text-chrome hover:text-gold-light"
               >
                 {siteConfig.phone}
               </TrackedLink>
             </div>
             <div>
-              <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">Email</h3>
+              <h3 className="label">Email</h3>
               <ul className="mt-2 space-y-3">
                 {teamContacts.map((contact) => (
                   <li key={contact.email}>
-                    <p className="text-sm text-ink-600">{contact.name}</p>
+                    <p className="text-sm text-silver">{contact.name}</p>
                     <TrackedLink
                       href={`mailto:${contact.email}`}
                       event="email_click"
-                      className="block break-words text-lg text-ink-950 hover:text-gold-700"
+                      className="tap break-words text-lg text-chrome hover:text-gold-light"
                     >
                       {contact.email}
                     </TrackedLink>
@@ -52,19 +52,19 @@ export default function ContactPage() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">Hours</h3>
-              <p className="mt-1 text-ink-700">{siteConfig.hours}</p>
+              <h3 className="label">Hours</h3>
+              <p className="mt-1 text-silver">{siteConfig.hours}</p>
             </div>
             <div>
-              <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-ink-400">Service Area</h3>
-              <p className="mt-1 text-ink-700 leading-relaxed">
+              <h3 className="label">Service Area</h3>
+              <p className="mt-1 text-silver leading-relaxed">
                 {siteConfig.serviceAreas.join(", ")}, and surrounding Las Vegas Valley communities.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="lg:col-span-3 border border-ink-100 p-8 sm:p-10 bg-paper-50">
+        <div className="lg:col-span-3 border border-chrome/[0.14] p-8 sm:p-10 bg-carbon">
           <EstimateForm />
         </div>
       </div>

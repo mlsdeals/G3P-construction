@@ -31,6 +31,7 @@ export const siteConfig = {
     addressCountry: "US",
   },
   hours: "Monday–Saturday, 7:00 AM – 5:00 PM",
+  hoursShort: "Mon–Sat · 7:00 AM – 5:00 PM",
 
   serviceAreas: [
     "Las Vegas",
