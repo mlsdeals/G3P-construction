@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConfirmButton from "@/components/warranty/ConfirmButton";
 import PropertyFields from "@/components/warranty/PropertyFields";
 import SubmitButton from "@/components/warranty/SubmitButton";
 import {
+  ActivationBadge,
   Detail,
   Field,
   Notice,
@@ -26,6 +28,7 @@ import {
   isClaimStatus,
   messageFor,
   param,
+  phoneHref,
   toHundredths,
   tryDb,
   warrantyTerm,
@@ -102,7 +105,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
           </p>
           <dl className="mt-6 grid sm:grid-cols-3 gap-6">
             <Detail label="Property">{credentials.address}</Detail>
-            <Detail label="Property Code">
+            <Detail label="Username">
               <span className="select-all break-all font-mono text-2xl font-bold text-gold-light">{credentials.loginCode}</span>
             </Detail>
             <Detail label="Password">
@@ -121,7 +124,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
         <h2 className="text-[2rem] leading-none sm:text-5xl">Create Property</h2>
         <form action="/api/legacy-warranty/admin/properties" method="post" className="panel mt-7 space-y-6 p-5 sm:p-8">
           <PropertyFields idPrefix="new" />
-          <SubmitButton pendingLabel="Creating…" className={`${buttonClass} w-full sm:w-auto`}>Create Property &amp; Login</SubmitButton>
+          <SubmitButton pendingLabel="Creating…" className={`${buttonClass} w-full sm:w-auto`}>Create Property</SubmitButton>
         </form>
       </section>
 
@@ -200,20 +203,42 @@ function PropertyItem({ property }: { property: AdminProperty }) {
   const term = warrantyTerm(property.closeOfEscrow);
   const { cap, used, remaining } = creditSummary(property.creditCap, property.claims);
   const action = `/api/legacy-warranty/admin/properties/${property.id}`;
+  const activated = property.passwordHash !== null;
   return (
     <li className={`panel p-5 sm:p-8 ${property.active ? "" : "border-dashed opacity-75"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 className="min-w-0 break-words text-2xl leading-tight">{property.address}</h3>
-        <span className={`label ${property.active ? "!text-gold-light" : ""}`}>
-          {property.active ? "Active" : "Inactive"}
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <ActivationBadge activated={activated} />
+          <span className={`label ${property.active ? "!text-gold-light" : ""}`}>
+            {property.active ? "Active" : "Inactive"}
+          </span>
+        </div>
       </div>
       <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
         <Detail label="Buyer" className="col-span-2 sm:col-span-1">
           {property.buyerName}
-          {property.buyerEmail && <span className="block text-sm text-muted">{property.buyerEmail}</span>}
+          {property.activatedAt && (
+            <span className="block text-sm text-muted">Activated {formatTimestamp(property.activatedAt)}</span>
+          )}
         </Detail>
-        <Detail label="Login Code"><span className="font-mono">{property.loginCode}</span></Detail>
+        <Detail label="Username" className="col-span-2 sm:col-span-1">
+          <span className="select-all break-all font-mono">{property.loginCode}</span>
+        </Detail>
+        <Detail label="Email" className="col-span-2 sm:col-span-1">
+          {property.buyerEmail ? (
+            <a href={`mailto:${property.buyerEmail}`} className="tap break-all text-gold-light">{property.buyerEmail}</a>
+          ) : (
+            "—"
+          )}
+        </Detail>
+        <Detail label="Phone" className="col-span-2 sm:col-span-1">
+          {property.buyerPhone ? (
+            <a href={phoneHref(property.buyerPhone)} className="tap break-all text-gold-light">{property.buyerPhone}</a>
+          ) : (
+            "—"
+          )}
+        </Detail>
         <Detail label="Close of Escrow">{formatDate(property.closeOfEscrow)}</Detail>
         <Detail label="Expiration">
           {formatDate(term.expires)}
@@ -226,7 +251,18 @@ function PropertyItem({ property }: { property: AdminProperty }) {
       {property.notes && <p className="mt-5 whitespace-pre-wrap break-words text-muted">{property.notes}</p>}
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:flex">
-        <IntentButton action={action} intent="reset-password">Reset Password</IntentButton>
+        {activated && (
+          <>
+            <IntentButton action={action} intent="reset-password">Reset Password</IntentButton>
+            <IntentButton
+              action={action}
+              intent="reset-activation"
+              confirm={`Reset activation for ${property.address}? The current password stops working, and whoever next enters the username can set a new one. Contact details and claims are kept.`}
+            >
+              Reset Activation
+            </IntentButton>
+          </>
+        )}
         <IntentButton action={action} intent={property.active ? "deactivate" : "reactivate"}>
           {property.active ? "Deactivate" : "Reactivate"}
         </IntentButton>
@@ -246,11 +282,26 @@ function PropertyItem({ property }: { property: AdminProperty }) {
   );
 }
 
-function IntentButton({ action, intent, children }: { action: string; intent: string; children: React.ReactNode }) {
+function IntentButton({
+  action,
+  intent,
+  confirm,
+  children,
+}: {
+  action: string;
+  intent: string;
+  confirm?: string;
+  children: React.ReactNode;
+}) {
+  const className = `${quietButtonClass} w-full px-3 sm:px-5`;
   return (
     <form action={action} method="post">
       <input type="hidden" name="intent" value={intent} />
-      <button type="submit" className={`${quietButtonClass} w-full px-3 sm:px-5`}>{children}</button>
+      {confirm ? (
+        <ConfirmButton message={confirm} className={className}>{children}</ConfirmButton>
+      ) : (
+        <button type="submit" className={className}>{children}</button>
+      )}
     </form>
   );
 }

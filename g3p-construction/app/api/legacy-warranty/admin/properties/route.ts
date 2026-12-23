@@ -1,10 +1,9 @@
-import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { readForm, redirectTo, tryDb } from "@/lib/warranty";
+import { MIN_PASSWORD, normalizeUsername, readForm, redirectTo, text, tryDb } from "@/lib/warranty";
+import { findPropertyByLogin, isUniqueViolation } from "@/lib/warranty-login";
 import { parsePropertyForm } from "@/lib/warranty-property-form";
 import {
   generateLoginCode,
-  generatePassword,
   hashPassword,
   isAdmin,
   stashCredentials,
@@ -19,23 +18,35 @@ export async function POST(req: Request) {
   const parsed = form && parsePropertyForm(form);
   if (!parsed) return fail("property_fields");
 
-  const password = generatePassword();
-  const passwordHash = hashPassword(password);
+  const typedUsername = text(form, "loginCode", 200);
+  const username = normalizeUsername(typedUsername);
+  if (typedUsername && !username) return fail("username_invalid");
+
+  // Blank leaves the property pending: the buyer sets a password on first login.
+  const password = text(form, "initialPassword", 200);
+  if (password && password.length < MIN_PASSWORD) return fail("password_short");
+  const access = password
+    ? { passwordHash: hashPassword(password), activatedAt: new Date() }
+    : { passwordHash: null, activatedAt: null };
 
   const created = await tryDb(async () => {
+    if (username && (await findPropertyByLogin(username))) return null;
     for (let attempt = 1; ; attempt++) {
       try {
         return await prisma.warrantyProperty.create({
-          data: { ...parsed.data, loginCode: generateLoginCode(), passwordHash },
+          data: { ...parsed.data, loginCode: username || generateLoginCode(), ...access },
         });
       } catch (err) {
-        // P2002: the random login code is already taken, so draw another.
-        const taken = err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002";
-        if (!taken || attempt >= 5) throw err;
+        if (!isUniqueViolation(err)) throw err;
+        if (username) return null;
+        // The random login code is already taken, so draw another.
+        if (attempt >= 5) throw err;
       }
     }
   });
   if (!created.ok) return fail("unavailable");
+  if (!created.data) return fail("username_taken");
+  if (!password) return redirectTo("/legacy-warranty/admin?success=property_created_pending");
 
   const { address, loginCode } = created.data;
   const token = stashCredentials({ address, loginCode, password });

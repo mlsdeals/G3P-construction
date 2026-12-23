@@ -39,7 +39,8 @@ export async function POST(req: Request) {
 
   const found = await tryDb(() => prisma.warrantyProperty.findUnique({ where: { id: propertyId } }));
   if (!found.ok) return fail("unavailable");
-  if (!found.data?.active) return signIn();
+  // No password means activation was reset, which also ends open sessions.
+  if (!found.data?.active || !found.data.passwordHash) return signIn();
   if (warrantyTerm(found.data.closeOfEscrow).state !== "active") return fail("claim_closed");
 
   // Turn away oversized uploads before reading them into memory. Each file is

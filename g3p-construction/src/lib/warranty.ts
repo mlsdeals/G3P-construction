@@ -119,6 +119,33 @@ export function warrantyTerm(closeOfEscrow: Date, now: Date = today()) {
   return { expires, state, daysRemaining };
 }
 
+// ---------- Usernames and contact details ----------
+
+export const USERNAME_MAX = 60;
+export const MIN_PASSWORD = 8;
+
+/**
+ * Removes all whitespace. Returns "" unless the rest is letters, digits, dots
+ * and hyphens. Case-insensitive lookups run as SQL ILIKE, so wildcards such as
+ * % and _ must never get through.
+ */
+export function normalizeUsername(raw: string): string {
+  const username = raw.replace(/\s+/g, "");
+  return username.length <= USERNAME_MAX && /^[A-Za-z0-9.-]+$/.test(username) ? username : "";
+}
+
+/** "3338 Mission Creek Court" -> "GalindoGroup3338"; "" without a house number. */
+export function suggestUsername(address: string): string {
+  const houseNumber = /^\s*(\d+)/.exec(address)?.[1];
+  return houseNumber ? `GalindoGroup${houseNumber}` : "";
+}
+
+export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+export const isPhone = (value: string) => value.replace(/\D/g, "").length >= 7;
+
+/** tel: link for a typed phone number, leaving off any extension. */
+export const phoneHref = (phone: string) => `tel:${phone.split(/x|ext/i)[0].replace(/[^\d+]/g, "")}`;
+
 // ---------- Messages ----------
 // URLs carry a code, never message text, so a crafted link cannot put words on
 // the page.
@@ -126,10 +153,16 @@ export function warrantyTerm(closeOfEscrow: Date, now: Date = today()) {
 export const UNAVAILABLE_MESSAGE = "Portal temporarily unavailable — call (702) 339-2150";
 
 const MESSAGES: Record<string, string> = {
-  invalid: "That property code and password did not match. Please try again.",
+  invalid: "That username and password did not match. Please try again.",
   throttled: "Too many failed attempts. Please wait 15 minutes or call (702) 339-2150.",
   not_configured: "Portal not configured yet. Please call (702) 339-2150.",
   unavailable: UNAVAILABLE_MESSAGE,
+  username_not_found: "We couldn't find that username. Check your closing packet or call (702) 339-2150.",
+  already_activated: "This portal is already activated. Please sign in with your password.",
+  activate_email: "Please enter a valid email address.",
+  activate_phone: "Please enter a valid phone number with at least 7 digits.",
+  password_short: `Passwords must be at least ${MIN_PASSWORD} characters.`,
+  password_mismatch: "Those passwords do not match. Please enter the same password twice.",
   session: "Please sign in to continue.",
   admin_invalid: "Incorrect admin password.",
   admin_disabled: "Admin login is disabled. Set WARRANTY_ADMIN_PASSWORD to enable it.",
@@ -143,9 +176,13 @@ const MESSAGES: Record<string, string> = {
   claim_closed: "New claims cannot be submitted outside the 6-month warranty term.",
   claim_submitted: "Your claim was submitted. You can follow its status below.",
 
-  property_fields: "Please enter an address, buyer name, valid close of escrow date, coverage cap, and (if used) a valid email.",
+  property_fields: "Please enter an address, buyer name, valid close of escrow date, coverage cap, and (if used) a valid email and phone number.",
   property_cap: "The coverage cap cannot be lower than the coverage already used on this property.",
+  username_invalid: `Not saved: usernames can use only letters, numbers, dots, and hyphens, up to ${USERNAME_MAX} characters.`,
+  username_taken: "Not saved: that username already belongs to another property. Choose a different one.",
   property_created: "Property created.",
+  property_created_pending: "Property created. Give the buyer their username; they set their own password on first login.",
+  property_activation_reset: "Activation reset. The buyer sets a new password the next time they enter their username.",
   property_saved: "Property details saved.",
   property_reset: "Password reset.",
   property_deactivated: "Property deactivated. The buyer can no longer sign in.",
@@ -183,6 +220,22 @@ export async function readForm(req: Request): Promise<FormData | null> {
     return await req.formData();
   } catch {
     return null;
+  }
+}
+
+const isJson = (req: Request) => (req.headers.get("content-type") ?? "").includes("application/json");
+
+/** Reads a JSON object or a form post into the same shape. Non-string JSON values are ignored. */
+export async function readFields(req: Request): Promise<{ json: boolean; form: FormData | null }> {
+  if (!isJson(req)) return { json: false, form: await readForm(req) };
+  try {
+    const form = new FormData();
+    for (const [key, value] of Object.entries(await req.json())) {
+      if (typeof value === "string") form.set(key, value);
+    }
+    return { json: true, form };
+  } catch {
+    return { json: true, form: null };
   }
 }
 

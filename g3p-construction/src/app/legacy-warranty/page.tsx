@@ -4,9 +4,9 @@ import Link from "next/link";
 import CTAButton from "@/components/CTAButton";
 import SectionHeading from "@/components/SectionHeading";
 import TrackedLink from "@/components/TrackedLink";
-import { Field, Notice, buttonClass } from "@/components/warranty/ui";
+import PortalLogin from "@/components/warranty/PortalLogin";
 import { siteConfig } from "@/lib/site-config";
-import { param, type SearchParams } from "@/lib/warranty";
+import { messageFor, normalizeUsername, param, type SearchParams } from "@/lib/warranty";
 
 export const metadata: Metadata = {
   title: "Legacy Warranty",
@@ -42,6 +42,10 @@ const CLAIM_STEPS = [
 ];
 
 export default function LegacyWarrantyPage({ searchParams }: { searchParams: SearchParams }) {
+  // Set by the login endpoints when they redirect. Normalizing limits what a
+  // crafted link can put on the page.
+  const toActivate = normalizeUsername(param(searchParams, "activate"));
+  const toSignIn = normalizeUsername(param(searchParams, "username"));
   return (
     <>
       <section className="[overflow-x:clip]">
@@ -99,12 +103,11 @@ export default function LegacyWarrantyPage({ searchParams }: { searchParams: Sea
             <p className="mt-4 text-[17px] leading-relaxed text-silver">
               View your remaining coverage, submit a claim, and follow its status.
             </p>
-            <form action="/api/legacy-warranty/login" method="post" className="mt-7 space-y-5">
-              <Notice error={param(searchParams, "error")} />
-              <Field id="code" label="Property Code" placeholder="LW-XXXXXX" required maxLength={20} autoComplete="username" autoCapitalize="characters" spellCheck={false} />
-              <Field id="password" label="Password / PIN" type="password" required maxLength={200} autoComplete="current-password" />
-              <button type="submit" className={`${buttonClass} w-full text-lg`}>Sign In</button>
-            </form>
+            <PortalLogin
+              initialStep={toActivate ? "activate" : toSignIn ? "password" : "username"}
+              initialUsername={toActivate || toSignIn}
+              initialError={messageFor(param(searchParams, "error"))}
+            />
           </div>
         </div>
       </section>

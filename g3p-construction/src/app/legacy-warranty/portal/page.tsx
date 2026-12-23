@@ -43,7 +43,8 @@ export default async function PortalPage({ searchParams }: { searchParams: Searc
   );
   if (!found.ok) return <Unavailable />;
   const property = found.data;
-  if (!property?.active) redirect("/legacy-warranty?error=session#portal-login");
+  // No password means activation was reset, which also ends open sessions.
+  if (!property?.active || !property.passwordHash) redirect("/legacy-warranty?error=session#portal-login");
 
   const term = warrantyTerm(property.closeOfEscrow);
   const credit = creditSummary(property.creditCap, property.claims);

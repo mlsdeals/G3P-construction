@@ -13,7 +13,7 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
     prisma.warrantyClaimPhoto.findFirst({
       where: admin
         ? { id: params.id }
-        : { id: params.id, claim: { property: { id: propertyId!, active: true } } },
+        : { id: params.id, claim: { property: { id: propertyId!, active: true, passwordHash: { not: null } } } },
     })
   );
   if (!found.ok) return new Response(UNAVAILABLE_MESSAGE, { status: 503 });

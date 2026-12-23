@@ -29,15 +29,18 @@ export function Field({
 /** Shows the message for an ?error= or ?success= code, if there is one. */
 export function Notice({ error, success }: { error: string; success?: string }) {
   const message = messageFor(error || success || "");
-  if (!message) return null;
+  return message && <MessageBox tone={error ? "error" : "success"}>{message}</MessageBox>;
+}
+
+export function MessageBox({ tone, children }: { tone: "error" | "success"; children: ReactNode }) {
   return (
     <p
-      role={error ? "alert" : "status"}
+      role={tone === "error" ? "alert" : "status"}
       className={`rounded-xl border px-5 py-4 leading-relaxed ${
-        error ? "border-danger/50 bg-danger/10 text-danger" : "border-gold/50 bg-gold/10 text-gold-light"
+        tone === "error" ? "border-danger/50 bg-danger/10 text-danger" : "border-gold/50 bg-gold/10 text-gold-light"
       }`}
     >
-      {message}
+      {children}
     </p>
   );
 }
@@ -72,6 +75,19 @@ export function StatusBadge({ status }: { status: ClaimStatus }) {
   return (
     <span className={`shrink-0 rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] ${styles[status]}`}>
       {STATUS_LABELS[status]}
+    </span>
+  );
+}
+
+/** Pending until the property has a password. */
+export function ActivationBadge({ activated }: { activated: boolean }) {
+  return (
+    <span
+      className={`shrink-0 rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] ${
+        activated ? "border-emerald-400/50 bg-emerald-400/10 text-emerald-300" : "border-gold/40 bg-gold/[0.07] text-gold"
+      }`}
+    >
+      {activated ? "Activated" : "Pending Buyer Setup"}
     </span>
   );
 }

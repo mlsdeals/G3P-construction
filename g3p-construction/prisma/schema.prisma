@@ -52,7 +52,8 @@ enum LeadStatus {
 // Legacy Warranty portal. See docs/LEGACY_WARRANTY_PORTAL.md.
 // ---------------------------------------------------------------------------
 
-// A home sold with a Legacy Warranty. The buyer signs in with loginCode + password.
+// A home sold with a Legacy Warranty. The buyer signs in with loginCode
+// (shown as "username", matched case-insensitively) + password.
 model WarrantyProperty {
   id            String          @id @default(cuid())
   createdAt     DateTime        @default(now())
@@ -61,11 +62,14 @@ model WarrantyProperty {
   address       String
   buyerName     String
   buyerEmail    String?
+  buyerPhone    String?
   closeOfEscrow DateTime        @db.Date
   creditCap     Decimal         @default(10000) @db.Decimal(10, 2)
 
   loginCode     String          @unique
-  passwordHash  String
+  // Null = pending activation: the buyer sets a password on first sign-in.
+  passwordHash  String?
+  activatedAt   DateTime?
   active        Boolean         @default(true)
   notes         String?
 
