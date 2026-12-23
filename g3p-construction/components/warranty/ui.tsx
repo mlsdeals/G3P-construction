@@ -107,8 +107,7 @@ export function CreditMeter({ cap, used, remaining }: { cap: number; used: numbe
         </div>
       </dl>
       <p className="mt-7 border-t border-chrome/[0.14] pt-5 text-sm leading-relaxed text-muted">
-        Every repair visit deducts ${LABOR_RATE_DOLLARS}/hour labor plus actual materials cost. Unused credits
-        expire at the end of the 6-month term and have no cash value.
+        Every repair visit deducts ${LABOR_RATE_DOLLARS}/hour labor plus actual materials cost.
       </p>
     </section>
   );

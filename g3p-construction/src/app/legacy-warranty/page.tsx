@@ -23,7 +23,6 @@ const HOW_IT_WORKS = [
   { title: "$50/hour + materials", body: "Every service visit or repair deducts labor and actual materials cost. Example: 4 hours of labor + $200 in materials = $400." },
   { title: "Achosa first", body: "Seller provides a 2-year Achosa home warranty. Seek coverage there, and under any applicable third-party warranties, first." },
   { title: "7-day written notice", body: "Send written notice of a claim within 7 calendar days of discovering the issue." },
-  { title: "Unused credits expire", body: "Any balance left at the end of the 6-month term expires and has no cash value." },
 ];
 
 const EXCLUSIONS = [
