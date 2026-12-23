@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     "/projects",
+    "/legacy-warranty",
     "/about",
     "/our-process",
     "/contact",

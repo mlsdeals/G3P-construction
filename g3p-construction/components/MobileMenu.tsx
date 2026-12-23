@@ -6,10 +6,8 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 const navLinks = [
-  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/legacy-warranty", label: "Legacy Warranty" },
 ];
 
 export default function MobileMenu() {
@@ -76,7 +74,7 @@ export default function MobileMenu() {
 
             <div className="px-6 pt-8 pb-10">
               <Link
-                href="/contact"
+                href="/#estimate"
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center bg-gold-600 text-ink-950 px-7 py-4 text-[13px] font-medium tracking-[0.14em] uppercase"
               >

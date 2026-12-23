@@ -107,3 +107,221 @@ To publish it, verify the number with the Nevada State Contractors Board, then
 replace the value in both files with the number only. The footer will show
 "NV License #…" automatically. Do not add "Licensed & Insured" claims until both
 the license and insurance are confirmed.
+
+---
+
+# December 23, 2026: Services, About, and Contact hidden; homepage simplified
+
+**What was hidden:** Services, About, and Contact were removed from the header
+nav, mobile menu, and footer. Process and Resources stay hidden (see above). No
+route or component was deleted: `/services`, the individual service pages,
+`/about`, and `/contact` still load if visited directly, are still in the
+sitemap, and are still linked from some inner pages.
+
+The nav is now Projects and Legacy Warranty only. "Request Estimate" links in the
+header and mobile menu point to `/#estimate` instead of `/contact`.
+
+## Files changed
+
+Edit `src/`, then mirror to the root copy:
+
+```bash
+for d in app components lib; do rm -rf $d && cp -r src/$d $d; done
+for d in app components lib; do diff -rq $d src/$d; done   # should print nothing
+```
+
+| File (`src/` and root copy) | Change |
+| --- | --- |
+| `components/Header.tsx` | Removed Services, About, Contact from `navLinks`; added Legacy Warranty; estimate links go to `/#estimate`; logo is now a plain `<img>` |
+| `components/MobileMenu.tsx` | Same `navLinks` change; the estimate button goes to `/#estimate` |
+| `components/Footer.tsx` | Removed the Services column, the About and Contact links, the description, and the service area line; added Legacy Warranty |
+| `app/page.tsx` | Removed TrustBar, Core Services, Why G3P, Who We Work With, Service Area, and the final CTA; added Legacy Warranty and Contact & Estimate |
+
+## Restore Services, About, or Contact
+
+1. **Header and mobile menu.** In `src/components/Header.tsx` and
+   `src/components/MobileMenu.tsx`, add any of these to `navLinks`:
+   ```tsx
+   { href: "/services", label: "Services" },
+   { href: "/about", label: "About" },
+   { href: "/contact", label: "Contact" },
+   ```
+2. **Footer: About and Contact.** In `src/components/Footer.tsx`, add to the list
+   that holds Projects:
+   ```tsx
+   <li><Link href="/about" className={link}>About</Link></li>
+   <li><Link href="/contact" className={link}>Contact</Link></li>
+   ```
+3. **Footer: Services column.** Add the import, then the list next to the others:
+   ```tsx
+   import { services } from "@/lib/services-data";
+   ```
+   ```tsx
+   <ul className="space-y-2.5 text-sm">
+     {services.map((s) => (
+       <li key={s.slug}>
+         <Link href={`/services/${s.slug}`} className={link}>{s.shortName}</Link>
+       </li>
+     ))}
+   </ul>
+   ```
+4. **Estimate links (optional).** Change `/#estimate` back to `/contact` in both
+   nav components.
+5. Mirror to root, then `npm run build`.
+
+## Restore homepage sections
+
+Paste any section below into the returned JSX of `src/app/page.tsx`, add its
+imports, mirror to root, and build. The full earlier page is also in git:
+`git show b78160b:g3p-construction/src/app/page.tsx`.
+
+### TrustBar
+
+Add `import TrustBar from "@/components/TrustBar";` and place this after the hero:
+
+```tsx
+<TrustBar />
+```
+
+### Core Services
+
+Imports: `ServiceCard` from `@/components/ServiceCard` and `services` from `@/lib/services-data`.
+
+```tsx
+{/* CORE SERVICES */}
+<section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+  <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+    <SectionHeading
+      eyebrow="What We Do"
+      title="One team, accountable for the whole job."
+      description="Whether you're remodeling the home you love or preparing a property to sell or lease, G3P manages the work from first site walk to final walkthrough."
+    />
+    <Link
+      href="/services"
+      className="text-xs font-medium tracking-[0.14em] uppercase text-ink-950 hover:text-gold-700 whitespace-nowrap"
+    >
+      View All Services →
+    </Link>
+  </div>
+  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {services.map((service, i) => (
+      <ServiceCard key={service.slug} service={service} index={i} />
+    ))}
+  </div>
+</section>
+```
+
+### Why G3P
+
+No extra imports.
+
+```tsx
+{/* WHY G3P */}
+<section className="bg-ink-950 text-paper-50 py-16 sm:py-20 lg:py-24">
+  <div className="max-w-container mx-auto px-6 lg:px-10">
+    <SectionHeading
+      eyebrow="Why G3P"
+      title="Three principles. No exceptions."
+      dark
+    />
+    <div className="mt-14 grid md:grid-cols-3 gap-px bg-ink-800">
+      {[
+        {
+          title: "Quality",
+          body: "Materials, methods, and finish work chosen to last. We check the work at every phase, while problems are still easy to fix.",
+        },
+        {
+          title: "Integrity",
+          body: "A written scope, a schedule you can hold us to, and no change orders built without your approval.",
+        },
+        {
+          title: "Results",
+          body: "A finished project measured against the goal you started with: a home that works better or a property ready for market.",
+        },
+      ].map((item) => (
+        <div key={item.title} className="bg-ink-900 p-10">
+          <h3 className="font-display italic text-2xl text-gold-300">{item.title}</h3>
+          <p className="mt-4 text-sm leading-relaxed text-ink-200">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+```
+
+### Who We Work With
+
+No extra imports.
+
+```tsx
+{/* WHO WE WORK WITH */}
+<section className="max-w-container mx-auto px-6 lg:px-10 py-16 sm:py-20 lg:py-24">
+  <SectionHeading eyebrow="Who We Work With" title="Your goals set the plan." />
+  <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {[
+      { title: "Homeowners", body: "Remodels planned around your household, your budget, and how you want to live." },
+      { title: "Investors", body: "Flips and rental renovations scoped to your numbers and your exit." },
+      { title: "Realtors", body: "A responsive construction partner for your listings and your clients." },
+      { title: "Property Owners", body: "Repairs and upgrades that get a property ready to sell or lease." },
+    ].map((item) => (
+      <div key={item.title} className="border border-ink-100 p-7">
+        <h3 className="font-display text-lg text-ink-950">{item.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-ink-600">{item.body}</p>
+      </div>
+    ))}
+  </div>
+</section>
+```
+
+### Service Area
+
+No extra imports.
+
+```tsx
+{/* SERVICE AREA */}
+<section className="bg-paper-100 py-16 sm:py-20 lg:py-24">
+  <div className="max-w-container mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <SectionHeading
+        eyebrow="Service Area"
+        title="Working across the Las Vegas Valley."
+        description="We're based in Las Vegas and work on homes and investment properties throughout the valley. Not sure if you're in our area? Just ask."
+      />
+    </div>
+    <div className="flex flex-wrap gap-3">
+      {siteConfig.serviceAreas.map((area) => (
+        <span
+          key={area}
+          className="border border-ink-200 px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase text-ink-700"
+        >
+          {area}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
+```
+
+### Final CTA
+
+`HeroArt` no longer takes `subtle`. Use `<HeroArt />`, or restore the prop from git for the fainter artwork.
+
+```tsx
+{/* FINAL CTA */}
+<section className="bg-ink-950 text-paper-50 py-20 sm:py-24 lg:py-28 relative overflow-hidden">
+  <HeroArt />
+  <div className="relative max-w-container mx-auto px-6 lg:px-10 text-center">
+    <h2 className="font-display text-4xl sm:text-5xl leading-tight max-w-2xl mx-auto">
+      Let&rsquo;s build something <span className="italic text-gold-300">better.</span>
+    </h2>
+    <p className="mt-5 text-ink-200 max-w-md mx-auto">
+      Tell us what you have in mind and we&rsquo;ll talk through scope, budget, and next steps.
+    </p>
+    <div className="mt-10">
+      <CTAButton href="#estimate" className="!bg-gold-600 hover:!bg-gold-500 !text-ink-950">
+        Request a Project Estimate
+      </CTAButton>
+    </div>
+  </div>
+</section>
+```

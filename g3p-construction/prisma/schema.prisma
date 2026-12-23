@@ -47,3 +47,76 @@ enum LeadStatus {
   WON
   LOST
 }
+
+// ---------------------------------------------------------------------------
+// Legacy Warranty portal. See docs/LEGACY_WARRANTY_PORTAL.md.
+// ---------------------------------------------------------------------------
+
+// A home sold with a Legacy Warranty. The buyer signs in with loginCode + password.
+model WarrantyProperty {
+  id            String          @id @default(cuid())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  address       String
+  buyerName     String
+  buyerEmail    String?
+  closeOfEscrow DateTime        @db.Date
+  creditCap     Decimal         @default(10000) @db.Decimal(10, 2)
+
+  loginCode     String          @unique
+  passwordHash  String
+  active        Boolean         @default(true)
+  notes         String?
+
+  claims        WarrantyClaim[]
+}
+
+model WarrantyClaim {
+  id                 String              @id @default(cuid())
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  propertyId         String
+  property           WarrantyProperty    @relation(fields: [propertyId], references: [id])
+
+  title              String
+  description        String
+  category           String?
+  location           String?
+  dateDiscovered     DateTime            @db.Date
+  achosaChecked      Boolean
+  noticeAcknowledged Boolean
+
+  status             WarrantyClaimStatus @default(SUBMITTED)
+  laborHours         Decimal?            @db.Decimal(8, 2)
+  materialsCost      Decimal?            @db.Decimal(10, 2)
+  // laborHours * $50 + materialsCost, computed on save by the admin endpoint.
+  creditDeducted     Decimal             @default(0) @db.Decimal(10, 2)
+  teamNotes          String?
+
+  photos             WarrantyClaimPhoto[]
+
+  @@index([propertyId])
+}
+
+model WarrantyClaimPhoto {
+  id       String        @id @default(cuid())
+  claimId  String
+  claim    WarrantyClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  filename String
+  mimeType String
+  size     Int
+  data     Bytes
+
+  @@index([claimId])
+}
+
+enum WarrantyClaimStatus {
+  SUBMITTED
+  REVIEWING
+  SCHEDULED
+  COMPLETED
+  DENIED
+}

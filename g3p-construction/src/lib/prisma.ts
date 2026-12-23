@@ -1,23 +1,21 @@
 import { PrismaClient } from "@prisma/client";
-import { PrismaNeon } from "@prisma/adapter-neon";
 
-// Uses the Neon serverless driver adapter instead of Prisma's native binary
-// query engine. This avoids downloading a platform-specific engine binary at
-// build/deploy time (handy on Railway) and is the pairing Neon recommends
-// for serverless Postgres. Falls back cleanly as long as DATABASE_URL is a
-// Neon connection string.
+// Standard Prisma Client over TCP. Works with any Postgres connection string
+// (Railway Postgres, Neon, etc.).
+//
+// NOTE: `prisma generate` must run WITHOUT `--no-engine`. With `--no-engine`,
+// Prisma 6.19 refuses the Neon driver adapter and the plain client expects an
+// Accelerate URL, so every query fails. The query engine binary is downloaded
+// at install/build time.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
+  if (!process.env.DATABASE_URL) {
     throw new Error(
-      "DATABASE_URL is not set. Add your Neon connection string as an environment variable before the estimate form or any database access can work."
+      "DATABASE_URL is not set. Add a Postgres connection string as an environment variable before the estimate form or the Legacy Warranty portal can use the database."
     );
   }
-  const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({
-    adapter,
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 }

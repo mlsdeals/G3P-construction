@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 import CTAButton from "./CTAButton";
@@ -6,10 +5,8 @@ import TrackedLink from "./TrackedLink";
 import MobileMenu from "./MobileMenu";
 
 const navLinks = [
-  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/legacy-warranty", label: "Legacy Warranty" },
 ];
 
 export default function Header() {
@@ -18,13 +15,18 @@ export default function Header() {
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center shrink-0 min-w-0">
-            <Image
+            {/* A plain static file on purpose. next/image generates this on first
+                request and hides the alt text while it loads, so a slow first
+                hit left the header blank. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/g3p-wordmark.png"
               alt="G3P Construction"
-              width={819}
-              height={240}
-              className="h-11 sm:h-12 lg:h-14 w-auto shrink-0"
-              priority
+              width={1774}
+              height={520}
+              fetchPriority="high"
+              decoding="sync"
+              className="h-11 sm:h-12 lg:h-14 w-auto shrink-0 opacity-100"
             />
           </Link>
 
@@ -48,7 +50,7 @@ export default function Header() {
             >
               {siteConfig.phone}
             </TrackedLink>
-            <CTAButton href="/contact" className="!px-5 !py-2.5 !text-xs">
+            <CTAButton href="/#estimate" className="!px-5 !py-2.5 !text-xs">
               Request Estimate
             </CTAButton>
           </div>
@@ -66,7 +68,7 @@ export default function Header() {
               </svg>
             </TrackedLink>
             <Link
-              href="/contact"
+              href="/#estimate"
               className="bg-ink-950 text-paper-50 px-3 py-2 text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap"
             >
               Estimate
