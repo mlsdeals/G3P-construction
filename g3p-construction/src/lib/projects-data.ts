@@ -3,6 +3,13 @@
 // how G3P approaches that type of work. Do not add scope details, dates, or
 // figures until they are confirmed; set scopeConfirmed to true when they are.
 
+export type BeforeAfterPair = {
+  id: string;
+  label: string;
+  beforeImage: string;
+  afterImage: string;
+};
+
 export type Project = {
   slug: string;
   address: string;
@@ -18,6 +25,8 @@ export type Project = {
   heroImage: string;
   /** Real finished photos for the project page gallery, in order: kitchen, primary bath, backyard/pool, extras. */
   galleryImages: string[];
+  /** Room-matched pre-renovation and finished photos. Omit when no "before" photos exist. */
+  beforeAfter?: BeforeAfterPair[];
 };
 
 export const projects: Project[] = [
@@ -25,6 +34,10 @@ export const projects: Project[] = [
     slug: "morning-grove",
     heroImage: "/images/projects/morning-grove/hero.webp",
     galleryImages: ["/images/projects/morning-grove/01.webp", "/images/projects/morning-grove/02.webp", "/images/projects/morning-grove/03.webp", "/images/projects/morning-grove/04.webp", "/images/projects/morning-grove/05.webp"],
+    beforeAfter: [
+      { id: "backyard", label: "Backyard & Pool", beforeImage: "/images/projects/morning-grove/before/backyard.webp", afterImage: "/images/projects/morning-grove/after/backyard.webp" },
+      { id: "living-room", label: "Living Room", beforeImage: "/images/projects/morning-grove/before/living-room.webp", afterImage: "/images/projects/morning-grove/after/living-room.webp" },
+    ],
     address: "11527 Morning Grove",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -39,6 +52,12 @@ export const projects: Project[] = [
     slug: "alcova-ridge",
     heroImage: "/images/projects/alcova-ridge/hero.webp",
     galleryImages: ["/images/projects/alcova-ridge/01.webp", "/images/projects/alcova-ridge/02.webp", "/images/projects/alcova-ridge/03.webp", "/images/projects/alcova-ridge/04.webp", "/images/projects/alcova-ridge/05.webp"],
+    beforeAfter: [
+      { id: "front-exterior", label: "Front Exterior", beforeImage: "/images/projects/alcova-ridge/before/front-exterior.webp", afterImage: "/images/projects/alcova-ridge/after/front-exterior.webp" },
+      { id: "kitchen", label: "Kitchen", beforeImage: "/images/projects/alcova-ridge/before/kitchen.webp", afterImage: "/images/projects/alcova-ridge/after/kitchen.webp" },
+      { id: "backyard", label: "Backyard & Pool", beforeImage: "/images/projects/alcova-ridge/before/backyard.webp", afterImage: "/images/projects/alcova-ridge/after/backyard.webp" },
+      { id: "living-room", label: "Living Room", beforeImage: "/images/projects/alcova-ridge/before/living-room.webp", afterImage: "/images/projects/alcova-ridge/after/living-room.webp" },
+    ],
     address: "1995 Alcova Ridge Dr",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -53,6 +72,10 @@ export const projects: Project[] = [
     slug: "satin-mist",
     heroImage: "/images/projects/satin-mist/hero.webp",
     galleryImages: ["/images/projects/satin-mist/01.webp", "/images/projects/satin-mist/02.webp", "/images/projects/satin-mist/03.webp", "/images/projects/satin-mist/04.webp", "/images/projects/satin-mist/05.webp"],
+    beforeAfter: [
+      { id: "kitchen", label: "Kitchen", beforeImage: "/images/projects/satin-mist/before/kitchen.webp", afterImage: "/images/projects/satin-mist/after/kitchen.webp" },
+      { id: "primary-bath", label: "Primary Bath", beforeImage: "/images/projects/satin-mist/before/primary-bath.webp", afterImage: "/images/projects/satin-mist/after/primary-bath.webp" },
+    ],
     address: "213 Satin Mist",
     city: "Las Vegas, NV",
     projectType: "Home Remodeling",
@@ -81,6 +104,13 @@ export const projects: Project[] = [
     slug: "hanging-rock",
     heroImage: "/images/projects/hanging-rock/hero.webp",
     galleryImages: ["/images/projects/hanging-rock/01.webp", "/images/projects/hanging-rock/02.webp", "/images/projects/hanging-rock/03.webp", "/images/projects/hanging-rock/04.webp", "/images/projects/hanging-rock/05.webp"],
+    beforeAfter: [
+      { id: "front-exterior", label: "Front Exterior", beforeImage: "/images/projects/hanging-rock/before/front-exterior.webp", afterImage: "/images/projects/hanging-rock/after/front-exterior.webp" },
+      { id: "kitchen", label: "Kitchen", beforeImage: "/images/projects/hanging-rock/before/kitchen.webp", afterImage: "/images/projects/hanging-rock/after/kitchen.webp" },
+      { id: "primary-bath", label: "Primary Bath", beforeImage: "/images/projects/hanging-rock/before/primary-bath.webp", afterImage: "/images/projects/hanging-rock/after/primary-bath.webp" },
+      { id: "backyard", label: "Backyard", beforeImage: "/images/projects/hanging-rock/before/backyard.webp", afterImage: "/images/projects/hanging-rock/after/backyard.webp" },
+      { id: "living-room", label: "Living Room", beforeImage: "/images/projects/hanging-rock/before/living-room.webp", afterImage: "/images/projects/hanging-rock/after/living-room.webp" },
+    ],
     address: "2621 Hanging Rock Dr",
     city: "Las Vegas, NV",
     projectType: "Home Remodeling",
@@ -95,6 +125,12 @@ export const projects: Project[] = [
     slug: "camden-hills",
     heroImage: "/images/projects/camden-hills/hero.webp",
     galleryImages: ["/images/projects/camden-hills/01.webp", "/images/projects/camden-hills/02.webp", "/images/projects/camden-hills/03.webp", "/images/projects/camden-hills/04.webp", "/images/projects/camden-hills/05.webp"],
+    beforeAfter: [
+      { id: "front-exterior", label: "Front Exterior", beforeImage: "/images/projects/camden-hills/before/front-exterior.webp", afterImage: "/images/projects/camden-hills/after/front-exterior.webp" },
+      { id: "kitchen", label: "Kitchen", beforeImage: "/images/projects/camden-hills/before/kitchen.webp", afterImage: "/images/projects/camden-hills/after/kitchen.webp" },
+      { id: "primary-bath", label: "Primary Bath", beforeImage: "/images/projects/camden-hills/before/primary-bath.webp", afterImage: "/images/projects/camden-hills/after/primary-bath.webp" },
+      { id: "backyard", label: "Backyard & Pool", beforeImage: "/images/projects/camden-hills/before/backyard.webp", afterImage: "/images/projects/camden-hills/after/backyard.webp" },
+    ],
     address: "9624 Camden Hills",
     city: "Las Vegas, NV",
     projectType: "Investment Property Renovation",
@@ -109,6 +145,11 @@ export const projects: Project[] = [
     slug: "snow-creek",
     heroImage: "/images/projects/snow-creek/hero.webp",
     galleryImages: ["/images/projects/snow-creek/01.webp", "/images/projects/snow-creek/02.webp", "/images/projects/snow-creek/03.webp", "/images/projects/snow-creek/04.webp", "/images/projects/snow-creek/05.webp"],
+    beforeAfter: [
+      { id: "front-exterior", label: "Front Exterior", beforeImage: "/images/projects/snow-creek/before/front-exterior.webp", afterImage: "/images/projects/snow-creek/after/front-exterior.webp" },
+      { id: "kitchen", label: "Kitchen", beforeImage: "/images/projects/snow-creek/before/kitchen.webp", afterImage: "/images/projects/snow-creek/after/kitchen.webp" },
+      { id: "backyard", label: "Backyard & Pool", beforeImage: "/images/projects/snow-creek/before/backyard.webp", afterImage: "/images/projects/snow-creek/after/backyard.webp" },
+    ],
     address: "11468 Snow Creek Ave",
     city: "Las Vegas, NV",
     projectType: "General Contracting",
@@ -123,6 +164,12 @@ export const projects: Project[] = [
     slug: "altura-vista",
     heroImage: "/images/projects/altura-vista/hero.webp",
     galleryImages: ["/images/projects/altura-vista/01.webp", "/images/projects/altura-vista/02.webp", "/images/projects/altura-vista/03.webp", "/images/projects/altura-vista/04.webp", "/images/projects/altura-vista/05.webp"],
+    beforeAfter: [
+      { id: "front-exterior", label: "Front Exterior", beforeImage: "/images/projects/altura-vista/before/front-exterior.webp", afterImage: "/images/projects/altura-vista/after/front-exterior.webp" },
+      { id: "kitchen", label: "Kitchen", beforeImage: "/images/projects/altura-vista/before/kitchen.webp", afterImage: "/images/projects/altura-vista/after/kitchen.webp" },
+      { id: "primary-bath", label: "Primary Bath", beforeImage: "/images/projects/altura-vista/before/primary-bath.webp", afterImage: "/images/projects/altura-vista/after/primary-bath.webp" },
+      { id: "backyard", label: "Backyard & Pool", beforeImage: "/images/projects/altura-vista/before/backyard.webp", afterImage: "/images/projects/altura-vista/after/backyard.webp" },
+    ],
     address: "11305 Altura Vista Ave",
     city: "Las Vegas, NV",
     projectType: "Home Remodeling",

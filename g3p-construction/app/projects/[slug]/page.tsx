@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import CTAButton from "@/components/CTAButton";
 import CTABand from "@/components/CTABand";
 import PageHero from "@/components/PageHero";
@@ -73,6 +74,19 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             />
           </div>
         </figure>
+
+        {project.beforeAfter && project.beforeAfter.length > 0 && (
+          <div className="mx-auto my-14 max-w-4xl sm:my-20">
+            <SectionHeading
+              eyebrow="Transformation"
+              title="Before & After"
+              description="Slide left to reveal the pre-renovation condition, or switch rooms below."
+            />
+            <div className="panel panel-gold mt-7 p-2 sm:mt-9 sm:p-3">
+              <BeforeAfterSlider pairs={project.beforeAfter} projectAddress={project.address} />
+            </div>
+          </div>
+        )}
 
         {project.galleryImages.length > 0 && (
           <ul aria-label={`${project.address} photo gallery`} className="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">

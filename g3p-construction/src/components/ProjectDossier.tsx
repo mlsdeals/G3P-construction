@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Project, projectNumber } from "@/lib/projects-data";
 import Arrow from "./Arrow";
+import BeforeAfterSlider from "./BeforeAfterSlider";
 import Image from "next/image";
 
 const INTERVAL_MS = 4500;
@@ -49,31 +50,42 @@ export default function ProjectDossier({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <Link href={`/projects/${project.slug}`} className="group mt-1 block overflow-hidden rounded-xl border border-chrome/[0.14]">
-        <div key={project.slug} className="fade">
-          <div className="relative aspect-[16/11] sm:aspect-[16/10]">
-            <Image
-              src={project.heroImage}
-              alt={`${project.address}, ${project.city}`}
-              fill
-              priority={active === 0}
-              sizes="(min-width: 1024px) 640px, 100vw"
-              className="object-cover"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent" />
-          </div>
-          <div className="flex items-center justify-between gap-4 border-t border-chrome/[0.14] bg-obsidian/60 p-4 sm:p-5">
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-gold">{project.projectType}</p>
-              <p className="mt-1.5 text-xl font-bold uppercase leading-tight tracking-display text-chrome sm:text-2xl">
-                {project.address}
-              </p>
-              <p className="mt-1 text-sm text-muted">{project.city}</p>
-            </div>
-            <Arrow className="text-gold transition-transform duration-300 group-hover:translate-x-1" />
-          </div>
+      {project.beforeAfter && project.beforeAfter.length > 0 ? (
+        // The slider sits outside the link so dragging and tapping never navigate.
+        <div key={project.slug} className="fade mt-1 overflow-hidden rounded-xl border border-chrome/[0.14]">
+          <BeforeAfterSlider
+            key={project.slug}
+            pairs={project.beforeAfter}
+            projectAddress={project.address}
+            compact
+            priority={active === 0}
+            onInteract={() => setPlaying(false)}
+          />
+          <Link href={`/projects/${project.slug}`} className="group block focus-visible:-outline-offset-2">
+            <ProjectMeta project={project} />
+          </Link>
         </div>
-      </Link>
+      ) : (
+        <Link href={`/projects/${project.slug}`} className="group mt-1 block overflow-hidden rounded-xl border border-chrome/[0.14]">
+          <div key={project.slug} className="fade">
+            <div className="relative">
+              {/* Same height as the slider plus its controls, so rotation never shifts the page. */}
+              <div className="aspect-[16/11] sm:aspect-[16/10]" />
+              <div className="h-[120px]" />
+              <Image
+                src={project.heroImage}
+                alt={`${project.address}, ${project.city}`}
+                fill
+                priority={active === 0}
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="object-cover"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent" />
+            </div>
+            <ProjectMeta project={project} />
+          </div>
+        </Link>
+      )}
 
       <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
         {projects.map((item, i) => (
@@ -97,5 +109,20 @@ export default function ProjectDossier({ projects }: { projects: Project[] }) {
         ))}
       </div>
     </section>
+  );
+}
+
+function ProjectMeta({ project }: { project: Project }) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-t border-chrome/[0.14] bg-obsidian/60 p-4 sm:p-5">
+      <div className="min-w-0">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-gold">{project.projectType}</p>
+        <p className="mt-1.5 text-xl font-bold uppercase leading-tight tracking-display text-chrome sm:text-2xl">
+          {project.address}
+        </p>
+        <p className="mt-1 text-sm text-muted">{project.city}</p>
+      </div>
+      <Arrow className="text-gold transition-transform duration-300 group-hover:translate-x-1" />
+    </div>
   );
 }
