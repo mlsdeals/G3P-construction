@@ -11,6 +11,7 @@ import {
   warrantyTerm,
 } from "@/lib/warranty";
 import { getSessionPropertyId } from "@/lib/warranty-auth";
+import { sendWarrantyClaimNotification } from "@/lib/warranty-email";
 
 // All photos at full size, plus room for the text fields.
 const MAX_BODY_BYTES = MAX_PHOTOS * MAX_PHOTO_BYTES + 1024 * 1024;
@@ -70,14 +71,17 @@ export async function POST(req: Request) {
     photos.push({ filename: file.name.slice(0, 200) || "photo", mimeType, size: data.length, data });
   }
 
+  const category = text(form, "category", 60) || null;
+  const location = text(form, "location", 120) || null;
+
   const saved = await tryDb(() =>
     prisma.warrantyClaim.create({
       data: {
         propertyId,
         title,
         description,
-        category: text(form, "category", 60) || null,
-        location: text(form, "location", 120) || null,
+        category,
+        location,
         dateDiscovered,
         achosaChecked: true,
         noticeAcknowledged: true,
@@ -87,5 +91,18 @@ export async function POST(req: Request) {
     })
   );
   if (!saved.ok) return fail("unavailable");
+
+  // The claim is already saved, so an email problem must not fail the submission.
+  try {
+    const { address, loginCode, buyerName, buyerEmail, buyerPhone } = found.data;
+    await sendWarrantyClaimNotification({
+      property: { address, loginCode, buyerName, buyerEmail, buyerPhone },
+      claim: { id: saved.data.id, title, category, location, dateDiscovered, description },
+      photoCount: photos.length,
+    });
+  } catch (err) {
+    console.error("[legacy-warranty] claim notification error:", err);
+  }
+
   return redirectTo("/legacy-warranty/portal?success=claim_submitted#claims");
 }
